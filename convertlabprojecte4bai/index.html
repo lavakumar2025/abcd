@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConvertLab - Every Format. Instantly.</title>
+<meta name="description" content="Free online image, PDF, CAD and document converter. JPG to PNG, PDF to Word, SVG to JPG and 200+ more formats. Fast, private, no signup needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07080c;
+  --surface:#0f1017;
+  --surface2:#161820;
+  --border:#ffffff0f;
+  --border2:#ffffff1a;
+  --accent:#c8ff47;
+  --accent2:#47d4ff;
+  --accent3:#ff6b6b;
+  --text:#f0f0f0;
+  --muted:#8a8a9a;
+  --card-hover:#1a1c25;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:68px;
+  background:rgba(7,8,12,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;font-size:22px;
+  color:var(--text);text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+}
+.logo-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 16px var(--accent);
+}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:14px;font-weight:500;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  background:var(--accent);color:#07080c;
+  padding:9px 22px;border-radius:100px;
+  font-size:13px;font-weight:700;
+  text-decoration:none;
+  font-family:'Syne',sans-serif;
+  transition:opacity .2s,transform .15s;
+}
+.nav-cta:hover{opacity:.85;transform:scale(.98)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:140px 24px 80px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(200,255,71,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,255,71,.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 50%, black 40%, transparent 100%);
+}
+.hero-glow{
+  position:absolute;
+  width:700px;height:700px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(200,255,71,.08) 0%, transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(200,255,71,.08);
+  border:1px solid rgba(200,255,71,.2);
+  border-radius:100px;
+  padding:6px 18px;
+  font-size:13px;font-weight:500;
+  color:var(--accent);
+  margin-bottom:32px;
+  animation:fadeUp .6s ease both;
+}
+.badge-pulse{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);
+  animation:pulse 1.8s ease infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(52px,8vw,96px);
+  font-weight:800;
+  line-height:1.0;
+  letter-spacing:-3px;
+  margin-bottom:28px;
+  animation:fadeUp .7s .1s ease both;
+}
+.h1-line2{
+  display:block;
+  background:linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:18px;color:var(--muted);font-weight:300;
+  max-width:520px;line-height:1.7;
+  margin-bottom:48px;
+  animation:fadeUp .7s .2s ease both;
+}
+.hero-actions{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .7s .3s ease both;
+  margin-bottom:80px;
+}
+.btn-primary{
+  background:var(--accent);color:#07080c;
+  padding:16px 36px;border-radius:100px;
+  font-size:15px;font-weight:700;
+  text-decoration:none;
+  font-family:'Syne',sans-serif;
+  letter-spacing:.3px;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 0 40px rgba(200,255,71,.25);
+}
+.btn-primary:hover{transform:scale(1.03);box-shadow:0 0 60px rgba(200,255,71,.4)}
+.btn-ghost{
+  color:var(--text);text-decoration:none;
+  border:1px solid var(--border2);
+  padding:15px 32px;border-radius:100px;
+  font-size:15px;font-weight:500;
+  transition:border-color .2s,background .2s;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.04)}
+
+.stats-row{
+  display:flex;align-items:center;gap:48px;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .7s .4s ease both;
+}
+.stat{text-align:center}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:28px;font-weight:800;
+  color:var(--text);display:block;
+}
+.stat-label{font-size:13px;color:var(--muted);font-weight:400}
+.stats-divider{
+  width:1px;height:40px;
+  background:var(--border2);
+}
+
+/* ── SEARCH BAR ── */
+.search-section{
+  padding:0 24px 80px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.search-wrap{
+  width:100%;max-width:700px;
+  position:relative;
+}
+.search-input{
+  width:100%;background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:100px;
+  padding:18px 60px 18px 28px;
+  font-size:16px;color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-input::placeholder{color:var(--muted)}
+.search-input:focus{
+  border-color:rgba(200,255,71,.4);
+  box-shadow:0 0 0 4px rgba(200,255,71,.07);
+}
+.search-icon{
+  position:absolute;right:22px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:20px;pointer-events:none;
+}
+
+/* ── CATEGORIES ── */
+.section{padding:80px 24px}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:40px;flex-wrap:wrap;gap:16px;
+}
+.section-tag{
+  font-size:12px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--accent);
+  margin-bottom:10px;
+}
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(28px,4vw,40px);
+  font-weight:700;color:var(--text);
+  letter-spacing:-1px;
+}
+.view-all{
+  color:var(--muted);text-decoration:none;
+  font-size:14px;font-weight:500;
+  border:1px solid var(--border2);
+  padding:9px 20px;border-radius:100px;
+  transition:border-color .2s,color .2s;
+  white-space:nowrap;
+}
+.view-all:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Category tabs */
+.cat-tabs{
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin-bottom:36px;
+}
+.cat-tab{
+  padding:8px 20px;border-radius:100px;
+  border:1px solid var(--border2);
+  background:transparent;color:var(--muted);
+  font-size:14px;font-weight:500;cursor:pointer;
+  transition:all .2s;font-family:'DM Sans',sans-serif;
+}
+.cat-tab:hover{border-color:var(--border2);color:var(--text);background:var(--surface2)}
+.cat-tab.active{
+  background:var(--accent);color:#07080c;
+  border-color:var(--accent);font-weight:700;
+}
+
+/* ── CONVERTER GRID ── */
+.converter-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:12px;
+}
+.conv-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px 20px;
+  text-decoration:none;
+  display:flex;flex-direction:column;gap:12px;
+  transition:all .25s;
+  position:relative;
+  overflow:hidden;
+}
+.conv-card::after{
+  content:'';
+  position:absolute;inset:0;border-radius:16px;
+  background:linear-gradient(135deg,rgba(200,255,71,.06) 0%,transparent 60%);
+  opacity:0;transition:opacity .25s;
+}
+.conv-card:hover{
+  border-color:rgba(200,255,71,.25);
+  background:var(--card-hover);
+  transform:translateY(-3px);
+  box-shadow:0 20px 40px rgba(0,0,0,.4);
+}
+.conv-card:hover::after{opacity:1}
+.conv-top{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.conv-formats{
+  display:flex;align-items:center;gap:8px;
+}
+.fmt-badge{
+  font-family:'Syne',sans-serif;
+  font-size:12px;font-weight:700;
+  padding:4px 10px;border-radius:6px;
+  letter-spacing:.5px;
+}
+.fmt-from{background:rgba(255,255,255,.07);color:var(--text)}
+.fmt-arrow{color:var(--muted);font-size:14px}
+.fmt-to{background:rgba(200,255,71,.12);color:var(--accent)}
+.conv-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+}
+.conv-name{
+  font-family:'Syne',sans-serif;
+  font-size:14px;font-weight:600;color:var(--text);
+}
+.conv-desc{font-size:13px;color:var(--muted);line-height:1.4}
+.conv-go{
+  display:flex;align-items:center;gap:6px;
+  font-size:13px;color:var(--muted);font-weight:500;
+  margin-top:auto;
+  transition:color .2s;
+}
+.conv-card:hover .conv-go{color:var(--accent)}
+.conv-go svg{transition:transform .2s}
+.conv-card:hover .conv-go svg{transform:translateX(3px)}
+
+/* PDF section special styling */
+.pdf-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:12px;
+}
+.pdf-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+  text-decoration:none;
+  display:flex;align-items:flex-start;gap:16px;
+  transition:all .25s;
+}
+.pdf-card:hover{
+  border-color:rgba(71,212,255,.25);
+  background:var(--card-hover);
+  transform:translateY(-2px);
+  box-shadow:0 16px 36px rgba(0,0,0,.4);
+}
+.pdf-icon-wrap{
+  width:46px;height:46px;border-radius:12px;
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.pdf-icon-wrap.red{background:rgba(255,107,107,.12)}
+.pdf-icon-wrap.blue{background:rgba(71,212,255,.1)}
+.pdf-icon-wrap.green{background:rgba(200,255,71,.1)}
+.pdf-icon-wrap.purple{background:rgba(160,100,255,.1)}
+.pdf-info{}
+.pdf-name{
+  font-family:'Syne',sans-serif;
+  font-size:15px;font-weight:700;color:var(--text);
+  margin-bottom:4px;
+}
+.pdf-desc{font-size:13px;color:var(--muted);line-height:1.4}
+
+/* Feature strip */
+.features-strip{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:48px 24px;
+}
+.features-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:40px;
+}
+.feat{display:flex;flex-direction:column;gap:12px}
+.feat-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(200,255,71,.08);
+  border:1px solid rgba(200,255,71,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.feat-title{
+  font-family:'Syne',sans-serif;
+  font-size:16px;font-weight:700;color:var(--text);
+}
+.feat-desc{font-size:14px;color:var(--muted);line-height:1.5}
+
+/* Resizer promo banner */
+.promo-banner{
+  margin:0 24px;
+  background:linear-gradient(135deg, rgba(71,212,255,.08) 0%, rgba(200,255,71,.05) 100%);
+  border:1px solid rgba(71,212,255,.2);
+  border-radius:20px;
+  padding:40px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:24px;
+  max-width:1200px;
+  margin-left:auto;margin-right:auto;
+}
+.promo-text{}
+.promo-eyebrow{
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent2);font-weight:600;margin-bottom:10px;
+}
+.promo-title{
+  font-family:'Syne',sans-serif;
+  font-size:28px;font-weight:800;color:var(--text);
+  letter-spacing:-1px;margin-bottom:8px;
+}
+.promo-sub{font-size:15px;color:var(--muted);font-weight:300}
+.btn-accent2{
+  background:var(--accent2);color:#07080c;
+  padding:14px 30px;border-radius:100px;
+  font-size:14px;font-weight:700;
+  text-decoration:none;
+  font-family:'Syne',sans-serif;
+  white-space:nowrap;
+  transition:opacity .2s,transform .15s;
+  box-shadow:0 0 30px rgba(71,212,255,.2);
+  flex-shrink:0;
+}
+.btn-accent2:hover{opacity:.85;transform:scale(.98)}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--border);
+  padding:40px 24px;
+  text-align:center;
+}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-logo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:20px;
+  color:var(--text);margin-bottom:6px;
+}
+.footer-links{
+  display:flex;align-items:center;justify-content:center;gap:24px;
+  flex-wrap:wrap;margin:20px 0;
+}
+.footer-links a{
+  color:var(--muted);text-decoration:none;font-size:14px;
+  transition:color .2s;
+}
+.footer-links a:hover{color:var(--text)}
+.footer-copy{font-size:13px;color:var(--muted)}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* Hidden category panes */
+.cat-pane{display:none}
+.cat-pane.active{display:block}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+/* ───────────────── MOBILE RESPONSIVE ───────────────── */
+@media (max-width:768px){
+
+  /* NAV */
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:9999;
+
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+
+    padding:14px 16px;
+
+    background:rgba(7,8,12,.92);
+    backdrop-filter:blur(18px);
+
+    transition:
+  transform .45s cubic-bezier(.4,0,.2,1),
+  opacity .3s ease;
+  }
+
+ nav.hide-nav{
+  transform:translateY(calc(-100% - 25px));
+  opacity:0;
+  pointer-events:none;
+}
+
+
+  .nav-logo{
+    font-size:20px;
+  }
+
+  .nav-links{
+    width:100%;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-start;
+    gap:12px 16px;
+  }
+
+  .nav-links a{
+    font-size:13px;
+  }
+
+  .nav-cta{
+    width:100%;
+    text-align:center;
+  }
+
+ /* HERO */
+.hero{
+  min-height:auto;
+  padding:78px 18px 32px;
+}
+
+  .hero-glow{
+    width:420px;
+    height:420px;
+  }
+
+  .hero-grid-bg{
+    background-size:40px 40px;
+  }
+
+ /* 200+ formats badge */
+.hero-badge{
+    margin-top:100px;
+    margin-bottom:24px;
+  }
+
+  .hero h1{
+  font-size:42px;
+  line-height:1.05;
+  letter-spacing:-2px;
+}
+
+  .hero-sub{
+  font-size:15px;
+  line-height:1.6;
+  margin-bottom:22px;
+}
+
+  .hero-actions{
+    margin-bottom:40px;
+  }
+
+  .btn-primary,
+  .btn-ghost{
+    width:100%;
+    text-align:center;
+  }
+
+  /* STATS */
+  .stats-row{
+    gap:20px;
+  }
+
+  .stats-divider{
+    display:none;
+  }
+
+  .stat{
+    width:45%;
+  }
+
+  .stat-num{
+    font-size:24px;
+  }
+
+  .stat-label{
+    font-size:12px;
+  }
+
+  /* SEARCH */
+  .search-section{
+    padding:0 16px 60px;
+  }
+
+  .search-input{
+    font-size:15px;
+    padding:16px 54px 16px 20px;
+  }
+
+  .search-icon{
+    right:18px;
+  }
+
+  /* SECTION */
+  .section{
+    padding:60px 16px;
+  }
+
+  .section-header{
+    align-items:flex-start;
+    gap:18px;
+  }
+
+  .section-title{
+    font-size:30px;
+  }
+
+  .view-all{
+    width:100%;
+    text-align:center;
+  }
+
+  /* TABS */
+  .cat-tabs{
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    padding-bottom:6px;
+    gap:8px;
+  }
+
+  .cat-tabs::-webkit-scrollbar{
+    display:none;
+  }
+
+  .cat-tab{
+    flex-shrink:0;
+    white-space:nowrap;
+    font-size:13px;
+    padding:8px 16px;
+  }
+
+  /* GRIDS */
+  .converter-grid{
+    grid-template-columns:1fr;
+  }
+
+  .pdf-grid{
+    grid-template-columns:1fr;
+  }
+
+  .conv-card{
+    padding:20px 18px;
+  }
+
+  .pdf-card{
+    padding:20px;
+  }
+
+  /* FEATURES */
+  .features-strip{
+    padding:40px 16px;
+  }
+
+  .features-inner{
+    gap:28px;
+  }
+
+  .feat{
+    gap:10px;
+  }
+
+  .feat-title{
+    font-size:15px;
+  }
+
+  .feat-desc{
+    font-size:13px;
+  }
+
+  /* PROMO */
+  .promo-banner{
+    padding:28px 22px;
+    text-align:center;
+    justify-content:center;
+    gap:20px;
+  }
+
+  .promo-title{
+    font-size:22px;
+  }
+
+  .promo-sub{
+    font-size:14px;
+  }
+
+  .btn-accent2{
+    width:100%;
+    text-align:center;
+  }
+
+  /* FOOTER */
+  footer{
+    padding:36px 16px;
+  }
+
+  .footer-links{
+    gap:14px;
+  }
+
+  .footer-links a{
+    font-size:13px;
+  }
+
+  .footer-copy{
+    font-size:12px;
+  }
+
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <span class="logo-dot"></span>ConvertLab
+  </a>
+  <div class="nav-links">
+    <a href="#categories" data-tools-all>Converters</a>
+    <a href="http://resizer.mydomain.com">🔲 Image Resizer</a>
+    <a href="#categories" data-tools-tab="pdf">📄 PDF Tools</a>
+    <a href="#categories" data-tools-tab="cad">📐 CAD Tools</a>
+    <a href="#">Blog</a>
+  </div>
+  <a href="#categories" class="nav-cta" data-tools-all>Start Converting</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-badge">
+    <span class="badge-pulse"></span>
+    200+ formats supported - completely free
+  </div>
+
+  <h1>
+    Convert Any File.<br>
+    <span class="h1-line2">Any Format. Instantly.</span>
+  </h1>
+
+  <p class="hero-sub">
+    JPG, PNG, PDF, CAD, SVG, WebP - every format you'll ever need.
+    No signup. No watermarks. No limits on quality.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#categories" class="btn-primary" data-tools-all>Browse All Converters</a>
+    <a href="http://resizer.mydomain.com" class="btn-ghost">🔲 Image Resizer -></a>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat">
+      <span class="stat-num">200+</span>
+      <span class="stat-label">Format pairs</span>
+    </div>
+    <div class="stats-divider"></div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Free forever</span>
+    </div>
+    <div class="stats-divider"></div>
+    <div class="stat">
+      <span class="stat-num">0</span>
+      <span class="stat-label">Data stored</span>
+    </div>
+    <div class="stats-divider"></div>
+    <div class="stat">
+      <span class="stat-num">&lt;3s</span>
+      <span class="stat-label">Avg. convert time</span>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<section class="search-section">
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput" type="text" placeholder="Search converters - e.g. JPG to PNG, PDF to Word..." autocomplete="off">
+    <svg class="search-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<!-- CATEGORY CONVERTERS -->
+<section class="section" id="categories">
+  <div class="section-inner">
+
+    <div class="section-header">
+      <div>
+        <p class="section-tag">All Tools</p>
+        <h2 class="section-title">Pick Your Converter</h2>
+      </div>
+      <a href="#categories" class="view-all" id="viewAllTools">View all 200+ -></a>
+    </div>
+
+    <div class="cat-tabs">
+      <button class="cat-tab active" data-cat="image">🖼️ Image</button>
+      <button class="cat-tab" data-cat="pdf">📄 PDF</button>
+      <button class="cat-tab" data-cat="cad">📐 CAD</button>
+      <button class="cat-tab" data-cat="video">🎬 Video</button>
+      <button class="cat-tab" data-cat="audio">🎵 Audio</button>
+      <button class="cat-tab" data-cat="docs">📝 Documents</button>
+    </div>
+
+    <!-- IMAGE pane -->
+    <div class="cat-pane active" id="pane-image">
+      <div class="converter-grid" id="imageGrid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+
+    <!-- PDF pane -->
+    <div class="cat-pane" id="pane-pdf">
+      <div class="pdf-grid" id="pdfGrid"></div>
+    </div>
+
+    <!-- CAD pane -->
+    <div class="cat-pane" id="pane-cad">
+      <div class="pdf-grid" id="cadGrid"></div>
+    </div>
+
+    <!-- Video pane -->
+    <div class="cat-pane" id="pane-video">
+      <div class="converter-grid" id="videoGrid"></div>
+    </div>
+
+    <!-- Audio pane -->
+    <div class="cat-pane" id="pane-audio">
+      <div class="converter-grid" id="audioGrid"></div>
+    </div>
+
+    <!-- Docs pane -->
+    <div class="cat-pane" id="pane-docs">
+      <div class="converter-grid" id="docsGrid"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="features-inner">
+    <div class="feat">
+      <div class="feat-icon">⚡</div>
+      <div class="feat-title">Lightning Fast</div>
+      <p class="feat-desc">Conversions happen in your browser using WebAssembly. Zero server upload wait times.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🔒</div>
+      <div class="feat-title">100% Private</div>
+      <p class="feat-desc">Files never leave your device. We don't store, log, or access any of your documents.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">✨</div>
+      <div class="feat-title">No Quality Loss</div>
+      <p class="feat-desc">Lossless conversion algorithms. Your files come out pixel-perfect every time.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">∞</div>
+      <div class="feat-title">Unlimited Use</div>
+      <p class="feat-desc">No daily limits, no file size caps, no signup. Just open and convert, forever.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO BANNER -->
+<div style="padding:60px 24px">
+<div class="promo-banner">
+  <div class="promo-text">
+    <p class="promo-eyebrow">Also Available</p>
+    <h3 class="promo-title">Need to Resize Instead?</h3>
+    <p class="promo-sub">Resize images by percentage, exact pixels, or file size (KB/MB). All formats supported.</p>
+  </div>
+  <a href="http://resizer.mydomain.com" class="btn-accent2">🔲 Open Image Resizer -></a>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">ConvertLab</div>
+    <div class="footer-links">
+      <a href="#categories" data-tools-all>All Converters</a>
+      <a href="http://resizer.mydomain.com">🔲 Image Resizer</a>
+      <a href="#categories" data-tools-tab="pdf">📄 PDF Tools</a>
+      <a href="#categories" data-tools-tab="cad">📐 CAD Tools</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Contact</a>
+    </div>
+    <p class="footer-copy">© 2025 ConvertLab. Free online file conversion - no signup, no limits, no nonsense.</p>
+  </div>
+</footer>
+
+<script>
+const imageConverters=[
+  {from:'JPG',to:'PNG',icon:'🖼️',desc:'Lossless PNG from any JPEG',url:'jpg2pngconverter'},
+  {from:'PNG',to:'JPG',icon:'🖼️',desc:'Compress PNG to JPEG',url:'png2jpgconverter'},
+  {from:'JPG',to:'WebP',icon:'🌐',desc:'Modern web-optimized format',url:'jpg2webpconverter'},
+  {from:'WebP',to:'JPG',icon:'🌐',desc:'WebP back to universal JPEG',url:'webp2jpgconverter'},
+  {from:'PNG',to:'WebP',icon:'🌐',desc:'WebP with transparency',url:'png2webpconverter'},
+  {from:'WebP',to:'PNG',icon:'🌐',desc:'WebP to lossless PNG',url:'webp2pngconverter'},
+  {from:'JPG',to:'SVG',icon:'🎨',desc:'Raster to vector format',url:'jpg2svgconverter'},
+  {from:'SVG',to:'JPG',icon:'🎨',desc:'Vector rendered to JPEG',url:'svg2jpgconverter'},
+  {from:'PNG',to:'SVG',icon:'🎨',desc:'Vector rendered to PNG',url:'png2svgconverter'},
+  {from:'SVG',to:'PNG',icon:'🎨',desc:'Vector rendered to PNG',url:'svg2pngconverter'},
+  {from:'PNG',to:'ICO',icon:'💎',desc:'Favicon & app icon maker',url:'png2icoconverter'},
+  {from:'ICO',to:'PNG',icon:'💎',desc:'Extract icon to PNG',url:'ico2pngconverter'},
+  {from:'BMP',to:'JPG',icon:'🖌️',desc:'Bitmap to compressed JPEG',url:'bmp2jpgconverter'},
+  {from:'JPG',to:'BMP',icon:'🖌️',desc:'JPEG to raw bitmap',url:'jpg2bmpconverter'},
+  {from:'TIFF',to:'JPG',icon:'📷',desc:'TIFF to universal JPEG',url:'tiff2jpgconverter'},
+  {from:'JPG',to:'TIFF',icon:'📷',desc:'JPEG to print-quality TIFF',url:'jpg2tiffconverter'},
+  {from:'PNG',to:'GIF',icon:'✨',desc:'PNG to animated GIF',url:'png2gifconverter'},
+  {from:'GIF',to:'PNG',icon:'✨',desc:'Extract GIF frame to PNG',url:'gif2pngconverter'},
+  {from:'HEIC',to:'JPG',icon:'📱',desc:'iPhone HEIC to JPEG',url:'heic2jpgconverter'},
+  {from:'JPEG',to:'PDF',icon:'📄',desc:'Photo to PDF document',url:'jpeg2pdfconverter'},
+  {from:'PNG',to:'PDF',icon:'📄',desc:'PNG image to PDF',url:'png2pdfconverter'},
+  {from:'AVIF',to:'JPG',icon:'🔬',desc:'New AVIF to classic JPEG',url:'avif2jpgconverter'},
+  {from:'JPG',to:'AVIF',icon:'🔬',desc:'JPEG to next-gen AVIF',url:'jpg2avifconverter'},
+  {from:'RAW',to:'JPG',icon:'📸',desc:'Camera RAW to JPEG',url:'raw2jpgconverter'},
+  {from:'PNG',to:'Base64',icon:'💻',desc:'Image to Base64 string',url:'png2base64converter'},
+];
+
+const pdfConverters=[
+  {icon:'📄',color:'red',name:'PDF to Word',desc:'Convert PDF to editable DOCX document',url:'pdf2wordconverter'},
+  {icon:'📊',color:'green',name:'PDF to Excel',desc:'Extract tables from PDF to XLSX',url:'pdf2excelconverter'},
+  {icon:'🖼️',color:'blue',name:'PDF to JPG',desc:'Export every PDF page as JPEG image',url:'pdf2jpegconverter'},
+  {icon:'✏️',color:'purple',name:'Word to PDF',desc:'DOCX to professional PDF document',url:'word2pdfconverter'},
+  {icon:'📊',color:'green',name:'Excel to PDF',desc:'XLSX spreadsheet to PDF',url:'excel2pdfconverter'},
+  {icon:'📎',color:'blue',name:'PPT to PDF',desc:'PowerPoint slides to PDF',url:'ppt2pdfconverter'},
+  {icon:'🖼️',color:'red',name:'JPG to PDF',desc:'Combine images into a PDF',url:'jpeg2pdfconverter'},
+  {icon:'🔗',color:'purple',name:'Merge PDFs',desc:'Combine multiple PDFs into one',url:'mergepdfconverter'},
+  {icon:'✂️',color:'red',name:'Split PDF',desc:'Split PDF into separate pages',url:'splitpdfconverter'},
+  {icon:'🔒',color:'blue',name:'PDF to PNG',desc:'Each PDF page becomes a PNG',url:'pdf2pngconverter'},
+  {icon:'📝',color:'green',name:'PDF to TXT',desc:'Extract plain text from PDF',url:'pdf2txtconverter'},
+  {icon:'🌐',color:'purple',name:'PDF to HTML',desc:'Convert PDF to web page',url:'pdf2htmlconverter'},
+];
+
+const cadConverters=[
+  {icon:'📐',color:'blue',name:'PDF to DWG',desc:'Convert PDF drawings back to AutoCAD DWG',url:'pdf2dwgconverter'},
+  {icon:'📐',color:'red',name:'DWG to PDF',desc:'AutoCAD DWG to high-quality PDF',url:'dwg2pdfconverter'},
+  {icon:'📐',color:'green',name:'DXF to PDF',desc:'CAD exchange format to PDF',url:'dxf2pdfconverter'},
+  {icon:'📐',color:'purple',name:'PDF to DXF',desc:'PDF drawings to DXF vector format',url:'pdf2dxfconverter'},
+  {icon:'📐',color:'blue',name:'DWG to DXF',desc:'AutoCAD DWG to DXF exchange format',url:'dwg2dxfconverter'},
+  {icon:'📐',color:'red',name:'SVG to DXF',desc:'SVG vector to CAD DXF file',url:'svg2dxfconverter'},
+  {icon:'📐',color:'green',name:'STL to OBJ',desc:'3D CAD STL to OBJ mesh file',url:'stl2objconverter'},
+  {icon:'📐',color:'purple',name:'OBJ to STL',desc:'OBJ 3D mesh to STL for 3D printing',url:'obj2stlconverter'},
+];
+
+const videoConverters=[
+  {from:'MP4',to:'AVI',icon:'🎬',desc:'MP4 to classic AVI',url:'mp42aviconverter'},
+  {from:'AVI',to:'MP4',icon:'🎬',desc:'AVI to universal MP4',url:'avi2mp4converter'},
+  {from:'MOV',to:'MP4',icon:'🎬',desc:'Apple MOV to MP4',url:'mov2mp4converter'},
+  {from:'MP4',to:'GIF',icon:'✨',desc:'Video clip to animated GIF',url:'mp42gifconverter'},
+  {from:'MKV',to:'MP4',icon:'🎬',desc:'MKV container to MP4',url:'mkv2mp4converter'},
+  {from:'MP4',to:'WebM',icon:'🌐',desc:'MP4 to web-friendly WebM',url:'mp42webmconverter'},
+  {from:'MP4',to:'MOV',icon:'📱',desc:'MP4 to Apple QuickTime',url:'mp42movconverter'},
+  {from:'WEBM',to:'MP4',icon:'🌐',desc:'WebM to MP4',url:'webm2mp4converter'},
+];
+
+const audioConverters=[
+  {from:'MP3',to:'WAV',icon:'🎵',desc:'MP3 to lossless WAV audio',url:'mp32wavconverter'},
+  {from:'WAV',to:'MP3',icon:'🎵',desc:'WAV to compressed MP3',url:'wav2mp3converter'},
+  {from:'FLAC',to:'MP3',icon:'🎵',desc:'Lossless FLAC to MP3',url:'flac2mp3converter'},
+  {from:'MP4',to:'MP3',icon:'🎬',desc:'Extract audio from video',url:'mp42mp3converter'},
+  {from:'OGG',to:'MP3',icon:'🎵',desc:'OGG Vorbis to MP3',url:'ogg2mp3converter'},
+  {from:'AAC',to:'MP3',icon:'🎵',desc:'AAC audio to MP3',url:'aac2mp3converter'},
+];
+
+const docsConverters=[
+  {from:'DOCX',to:'PDF',icon:'📝',desc:'Word doc to PDF',url:'docx2pdfconverter'},
+  {from:'PDF',to:'DOCX',icon:'📝',desc:'PDF to editable Word',url:'pdf2docxconverter'},
+  {from:'XLSX',to:'CSV',icon:'📊',desc:'Excel to CSV spreadsheet',url:'xlsx2csvconverter'},
+  {from:'CSV',to:'XLSX',icon:'📊',desc:'CSV to Excel workbook',url:'csv2xlsxconverter'},
+  {from:'PPTX',to:'PDF',icon:'📑',desc:'PowerPoint to PDF',url:'pptx2pdfconverter'},
+  {from:'HTML',to:'PDF',icon:'🌐',desc:'Web page to PDF',url:'html2pdfconverter'},
+  {from:'MARKDOWN',to:'PDF',icon:'📝',desc:'Markdown to PDF document',url:'md2pdfconverter'},
+  {from:'RTF',to:'DOCX',icon:'📝',desc:'RTF to modern Word format',url:'rtf2docxconverter'},
+];
+
+const iconByUrl={
+  jpg2pngconverter:'🖼️',
+  png2jpgconverter:'🖼️',
+  jpg2webpconverter:'🌐',
+  webp2jpgconverter:'🌐',
+  png2webpconverter:'🌐',
+  webp2pngconverter:'🌐',
+  jpg2svgconverter:'🎨',
+  svg2jpgconverter:'🎨',
+  png2svgconverter:'🎨',
+  svg2pngconverter:'🎨',
+  png2icoconverter:'💎',
+  ico2pngconverter:'💎',
+  bmp2jpgconverter:'🖌️',
+  jpg2bmpconverter:'🖌️',
+  tiff2jpgconverter:'📷',
+  jpg2tiffconverter:'📷',
+  png2gifconverter:'✨',
+  gif2pngconverter:'✨',
+  heic2jpgconverter:'📱',
+  jpeg2pdfconverter:'📄',
+  png2pdfconverter:'📄',
+  avif2jpgconverter:'🔬',
+  jpg2avifconverter:'🔬',
+  raw2jpgconverter:'📸',
+  png2base64converter:'💻',
+  pdf2wordconverter:'📄',
+  pdf2excelconverter:'📊',
+  pdf2jpgconverter:'🖼️',
+  word2pdfconverter:'✏️',
+  excel2pdfconverter:'📊',
+  ppt2pdfconverter:'📎',
+  jpg2pdfconverter:'🖼️',
+  mergepdfconverter:'🔗',
+  splitpdfconverter:'✂️',
+  pdf2pngconverter:'🔒',
+  pdf2txtconverter:'📝',
+  pdf2htmlconverter:'🌐',
+  pdf2dwgconverter:'📐',
+  dwg2pdfconverter:'📐',
+  dxf2pdfconverter:'📐',
+  pdf2dxfconverter:'📐',
+  dwg2dxfconverter:'📐',
+  svg2dxfconverter:'📐',
+  stl2objconverter:'📐',
+  obj2stlconverter:'📐',
+  mp42aviconverter:'🎬',
+  avi2mp4converter:'🎬',
+  mov2mp4converter:'🎬',
+  mp42gifconverter:'✨',
+  mkv2mp4converter:'🎬',
+  mp42webmconverter:'🌐',
+  mp42movconverter:'📱',
+  webm2mp4converter:'🌐',
+  mp32wavconverter:'🎵',
+  wav2mp3converter:'🎵',
+  flac2mp3converter:'🎵',
+  mp42mp3converter:'🎬',
+  ogg2mp3converter:'🎵',
+  aac2mp3converter:'🎵',
+  docx2pdfconverter:'📝',
+  pdf2docxconverter:'📝',
+  xlsx2csvconverter:'📊',
+  csv2xlsxconverter:'📊',
+  pptx2pdfconverter:'📑',
+  html2pdfconverter:'🌐',
+  md2pdfconverter:'📝',
+  rtf2docxconverter:'📝'
+};
+
+function repairIcons(list){
+  list.forEach(item=>{
+    if(iconByUrl[item.url]){
+      item.icon=iconByUrl[item.url];
+    }
+  });
+}
+
+[imageConverters,pdfConverters,cadConverters,videoConverters,audioConverters,docsConverters].forEach(repairIcons);
+
+document.querySelectorAll('.feat-icon').forEach((icon,index)=>{
+  icon.textContent=['⚡','🔒','✨','∞'][index] || icon.textContent;
+});
+
+function makeConvCard(c){
+  return `<a href="${c.url}.html" class="conv-card">
+    <div class="conv-top">
+      <div class="conv-formats">
+        <span class="fmt-badge fmt-from">${c.from}</span>
+        <span class="fmt-arrow">→</span>
+        <span class="fmt-badge fmt-to">${c.to}</span>
+      </div>
+      <div class="conv-icon">${c.icon}</div>
+    </div>
+    <div class="conv-name">${c.from} to ${c.to}</div>
+    <div class="conv-desc">${c.desc}</div>
+    <div class="conv-go">Convert free <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </a>`;
+}
+
+function makePdfCard(c){
+  return `<a href="${c.url}.html" class="pdf-card">
+    <div class="pdf-icon-wrap ${c.color}">${c.icon}</div>
+    <div class="pdf-info">
+      <div class="pdf-name">${c.name}</div>
+      <div class="pdf-desc">${c.desc}</div>
+    </div>
+  </a>`;
+}
+
+function makeSearchCard(c){
+  if(c.from && c.to){
+    return makeConvCard(c);
+  }
+
+  const parts=c.name.split(' to ');
+  if(parts.length===2){
+    return makeConvCard({
+      from:parts[0],
+      to:parts[1],
+      icon:c.icon,
+      desc:c.desc,
+      url:c.url
+    });
+  }
+
+  return makePdfCard(c);
+}
+
+document.getElementById('imageGrid').innerHTML=imageConverters.map(makeConvCard).join('');
+document.getElementById('pdfGrid').innerHTML=pdfConverters.map(makePdfCard).join('');
+document.getElementById('cadGrid').innerHTML=cadConverters.map(makePdfCard).join('');
+document.getElementById('videoGrid').innerHTML=videoConverters.map(makeConvCard).join('');
+document.getElementById('audioGrid').innerHTML=audioConverters.map(makeConvCard).join('');
+document.getElementById('docsGrid').innerHTML=docsConverters.map(makeConvCard).join('');
+
+function scrollToTools(){
+  document.getElementById('categories').scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+}
+
+function activateToolsTab(cat){
+  searchInput.value='';
+  document.getElementById('imageGrid').innerHTML=imageConverters.map(makeConvCard).join('');
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.toggle('active',t.dataset.cat===cat));
+  document.querySelectorAll('.cat-pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+cat));
+}
+
+function showAllTools(){
+  searchInput.value='';
+  document.getElementById('imageGrid').innerHTML=imageConverters.map(makeConvCard).join('');
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.cat-pane').forEach(p=>p.classList.add('active'));
+}
+
+// Category tabs
+document.querySelectorAll('.cat-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    activateToolsTab(tab.dataset.cat);
+  });
+});
+
+document.querySelectorAll('[data-tools-tab]').forEach(link=>{
+  link.addEventListener('click',e=>{
+    e.preventDefault();
+    activateToolsTab(link.dataset.toolsTab);
+    scrollToTools();
+  });
+});
+
+document.querySelectorAll('[data-tools-all]').forEach(link=>{
+  link.addEventListener('click',e=>{
+    e.preventDefault();
+    showAllTools();
+    scrollToTools();
+  });
+});
+
+document.getElementById('viewAllTools').addEventListener('click',e=>{
+  e.preventDefault();
+  showAllTools();
+  scrollToTools();
+});
+
+// Search
+const searchInput=document.getElementById('searchInput');
+searchInput.addEventListener('input',function(){
+  const q=this.value.toLowerCase().trim();
+  if(!q){
+    // restore all
+    document.getElementById('imageGrid').innerHTML=imageConverters.map(makeConvCard).join('');
+    document.querySelectorAll('.cat-tab')[0].click();
+    return;
+  }
+  // flatten search across all converters
+  const all=[...imageConverters,...pdfConverters,...cadConverters,...videoConverters,...audioConverters,...docsConverters];
+  const results=all.filter(c=>{
+    const text=c.from && c.to ? `${c.from} to ${c.to} ${c.desc}` : `${c.name} ${c.desc}`;
+    return text.toLowerCase().includes(q);
+  });
+  document.querySelectorAll('.cat-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pane-image').classList.add('active');
+  document.getElementById('imageGrid').innerHTML=results.length
+    ? results.map(makeSearchCard).join('')
+    : '<p style="color:var(--muted);padding:32px 0">No converters found. Try "JPG to PNG" or "PDF to Word".</p>';
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", ()=>{
+
+  const nav = document.querySelector("nav");
+
+  let lastScroll = 0;
+
+  window.addEventListener("scroll", ()=>{
+
+    const currentScroll = window.pageYOffset;
+
+    /* always show at top */
+    if(currentScroll <= 10){
+      nav.classList.remove("hide-nav");
+      return;
+    }
+
+    /* scroll down = hide */
+    if(currentScroll > lastScroll){
+      nav.classList.add("hide-nav");
+    }
+
+    /* scroll up = show */
+    else{
+      nav.classList.remove("hide-nav");
+    }
+
+    lastScroll = currentScroll;
+
+  });
+
+});
+</script>
+</body>
+</html>

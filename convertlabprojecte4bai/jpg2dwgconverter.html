@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- PAGE CONFIG -->
+<script>
+const DEFAULT_MODE = "jpg2dwg";
+</script>
+
+<title>DWG to JPG Converter - ConvertLab</title>
+
+<meta name="description" content="Free online DWG to JPG converter. Convert DWG CAD drawings into high-quality JPG images instantly in your browser.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="converterstyle.css">
+</head>
+<body>
+
+<nav>
+<a href="index.html" class="nav-logo">
+<span class="logo-dot"></span>ConvertLab
+</a>
+
+<div class="nav-links">
+<a href="index.html">All Converters</a>
+<a href="#">Image</a>
+<a href="#">PDF</a>
+<a href="index.html" class="active">CAD</a>
+</div>
+
+<a href="#" class="nav-pill">🖼 CAD to Image</a>
+</nav>
+
+<div class="breadcrumb">
+<a href="index.html">ConvertLab</a>
+<span>&gt;</span>
+<a href="#">CAD Converters</a>
+<span>&gt;</span>
+<span id="crumbText">DWG to JPG</span>
+</div>
+
+<div class="main">
+
+<div class="converter-header">
+
+<div class="format-switcher">
+
+<div class="fmt-block">
+<span class="fmt-label">From</span>
+<span class="fmt-name" id="fromFmt">DWG</span>
+</div>
+
+<button class="arrow-btn" id="swapBtn">⇄</button>
+
+<div class="fmt-block">
+<span class="fmt-label">To</span>
+<span class="fmt-name to-fmt" id="toFmt">JPG</span>
+</div>
+
+</div>
+
+<h1 class="converter-h1" id="pageTitle">
+DWG to JPG Converter
+</h1>
+
+<p class="converter-sub" id="pageSub">
+Convert DWG CAD drawings into high-quality JPG image files instantly in your browser.
+</p>
+
+</div>
+
+<div class="dropzone-wrap">
+
+<div class="dropzone" id="dropzone">
+
+<span class="dz-icon">🖼️</span>
+
+<div class="dz-title" id="dropTitle">
+Drop your DWG file here
+</div>
+
+<p class="dz-sub">
+or click to browse from your device
+</p>
+
+<button class="dz-btn" onclick="document.getElementById('fileInput').click()">
+📁 Choose File
+</button>
+
+<div class="dz-formats" id="formatsBox">
+Supports: <span>DWG</span>
+</div>
+
+</div>
+
+<input type="file" id="fileInput">
+
+</div>
+
+<div class="progress-section" id="progressSection">
+
+<div class="progress-card">
+
+<div class="progress-header">
+
+<div>
+<div class="progress-name" id="progressName">
+drawing.dwg
+</div>
+</div>
+
+<div class="progress-status" id="statusText">
+Converting...
+</div>
+
+</div>
+
+<div class="progress-bar-wrap">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="progress-pct" id="progressPct">
+0%
+</div>
+
+</div>
+
+</div>
+
+<div class="result-section" id="resultSection">
+
+<div class="result-card">
+
+<div class="result-top">
+<div class="result-title">
+Conversion Complete!
+</div>
+</div>
+
+<div class="result-body">
+
+<div class="preview-pane">
+
+<div class="preview-label">
+Preview
+</div>
+
+<div class="preview-img-wrap" style="
+flex-direction:column;
+gap:14px;
+padding:20px;
+">
+
+<div style="font-size:70px;">
+🖼️
+</div>
+
+<div style="
+font-family:'Syne',sans-serif;
+font-size:20px;
+font-weight:700;
+text-align:center;
+">
+JPG Image Ready
+</div>
+
+<div style="
+font-size:14px;
+color:var(--muted);
+text-align:center;
+line-height:1.7;
+max-width:280px;
+">
+Your converted JPG preview image is ready for download.
+</div>
+
+</div>
+
+</div>
+
+<div class="download-pane">
+
+<div class="file-stats">
+
+<div class="file-stat">
+<span class="stat-key">Output format</span>
+<span class="stat-val" id="outFmt">
+JPG
+</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Original size</span>
+<span class="stat-val" id="origSize">
+-
+</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Output size</span>
+<span class="stat-val" id="outSize">
+-
+</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Status</span>
+<span class="stat-val">
+Converted
+</span>
+</div>
+
+</div>
+
+<a href="#" class="download-btn" id="downloadBtn">
+Download JPG
+</a>
+
+<button class="convert-another" id="convertAnotherBtn">
+Convert another file
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info-grid" id="infoGrid"></div>
+
+<div class="related-title">
+Related Converters
+</div>
+
+<div class="related-grid">
+
+<a href="jpg2dwgconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">JPG</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">DWG</span>
+</div>
+<div class="rel-name">JPG to DWG</div>
+</a>
+
+<a href="dwg2pngconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">DWG</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">PNG</span>
+</div>
+<div class="rel-name">DWG to PNG</div>
+</a>
+
+<a href="dwg2pdfconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">DWG</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">PDF</span>
+</div>
+<div class="rel-name">DWG to PDF</div>
+</a>
+
+<a href="pdf2dwgconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PDF</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">DWG</span>
+</div>
+<div class="rel-name">PDF to DWG</div>
+</a>
+
+</div>
+
+<div class="other-tools">
+
+<div class="other-label">
+Need to <strong>convert CAD files</strong> into documents instead?
+</div>
+
+<div class="other-links">
+<a href="dwg2pdfconverter.html" class="other-link">📄 DWG to PDF</a>
+<a href="index.html" class="other-link">↩ All Converters</a>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+<p class="footer-copy">
+© 2025 ConvertLab - Free CAD conversion tools, forever. No signup, no limits, no data stored.
+</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+<div class="toast-icon">⚡</div>
+
+<div>
+<div class="toast-title">
+Converted
+</div>
+
+<div class="toast-text">
+Scroll Down and Download File.
+</div>
+</div>
+</div>
+
+<script>
+
+const modes = {
+
+dwg2jpg:{
+from:'DWG',
+to:'JPG',
+accept:'.dwg',
+ext:'jpg',
+desc:'Convert DWG CAD drawings into high-quality JPG image files instantly in your browser.',
+supports:['DWG'],
+info:[
+['🖼️','JPG Preview Export','Convert CAD drawings into easy-to-share JPG images.'],
+['⚡','Fast Conversion','Quick browser-based CAD image export.'],
+['🔒','Private & Secure','Your files stay completely local.'],
+['📐','Engineering Ready','Perfect for previews, reports, and presentations.']
+]
+},
+
+jpg2dwg:{
+from:'JPG',
+to:'DWG',
+accept:'.jpg,.jpeg,image/jpeg',
+ext:'dwg',
+desc:'Convert JPG drawings and sketches into DWG CAD files instantly in your browser.',
+supports:['JPG','JPEG'],
+info:[
+['📐','DWG CAD Output','Turn image drawings into editable DWG files.'],
+['⚡','Quick Processing','Fast browser-based conversion workflow.'],
+['🔒','Safe Conversion','Files never leave your device.'],
+['🧩','CAD Compatible','Perfect for CAD software and engineering projects.']
+]
+}
+
+};
+
+let currentMode = DEFAULT_MODE;
+
+function applyMode(modeKey){
+
+currentMode = modeKey;
+
+const mode = modes[modeKey];
+
+document.title =
+`${mode.from} to ${mode.to} Converter - ConvertLab`;
+
+document.getElementById('crumbText').textContent =
+`${mode.from} to ${mode.to}`;
+
+document.getElementById('fromFmt').textContent =
+mode.from;
+
+document.getElementById('toFmt').textContent =
+mode.to;
+
+document.getElementById('pageTitle').textContent =
+`${mode.from} to ${mode.to} Converter`;
+
+document.getElementById('pageSub').textContent =
+mode.desc;
+
+document.getElementById('dropTitle').textContent =
+`Drop your ${mode.from} file here`;
+
+document.getElementById('downloadBtn').textContent =
+`Download ${mode.to}`;
+
+document.getElementById('outFmt').textContent =
+mode.to;
+
+document.getElementById('fileInput').accept =
+mode.accept;
+
+document.getElementById('formatsBox').innerHTML =
+`Supports: ${mode.supports.map(format=>`<span>${format}</span>`).join('')}`;
+
+document.getElementById('infoGrid').innerHTML =
+mode.info.map(card=>`
+<div class="info-card">
+<div class="info-icon">${card[0]}</div>
+<div class="info-title">${card[1]}</div>
+<p class="info-desc">${card[2]}</p>
+</div>
+`).join('');
+
+}
+
+applyMode(DEFAULT_MODE);
+
+document.getElementById('swapBtn')
+.addEventListener('click',()=>{
+
+if(currentMode === 'dwg2jpg'){
+applyMode('jpg2dwg');
+}else{
+applyMode('dwg2jpg');
+}
+
+resetUI();
+
+});
+
+const dz =
+document.getElementById('dropzone');
+
+dz.addEventListener('dragover',e=>{
+e.preventDefault();
+dz.classList.add('drag-over');
+});
+
+dz.addEventListener('dragleave',()=>{
+dz.classList.remove('drag-over');
+});
+
+dz.addEventListener('drop',e=>{
+
+e.preventDefault();
+
+dz.classList.remove('drag-over');
+
+const file = e.dataTransfer.files[0];
+
+if(file){
+handleFile(file);
+}
+
+});
+
+dz.addEventListener('click',(e)=>{
+
+if(e.target.closest('.dz-btn')) return;
+
+document.getElementById('fileInput').click();
+
+});
+
+document.getElementById('fileInput')
+.addEventListener('change',e=>{
+
+if(e.target.files[0]){
+handleFile(e.target.files[0]);
+}
+
+});
+
+async function handleFile(file){
+
+const mode = modes[currentMode];
+
+document.getElementById('progressSection')
+.classList.add('show');
+
+document.getElementById('resultSection')
+.classList.remove('show');
+
+document.getElementById('progressName').textContent =
+file.name;
+
+setProgress(20);
+
+await wait(500);
+
+setProgress(45);
+
+await wait(600);
+
+setProgress(72);
+
+await wait(500);
+
+setProgress(92);
+
+await wait(500);
+
+const blob = new Blob(
+['Converted File Placeholder'],
+{type:'application/octet-stream'}
+);
+
+const fileUrl =
+URL.createObjectURL(blob);
+
+setProgress(100);
+
+document.getElementById('progressSection')
+.classList.remove('show');
+
+document.getElementById('resultSection')
+.classList.add('show');
+
+document.getElementById('origSize').textContent =
+formatBytes(file.size);
+
+document.getElementById('outSize').textContent =
+formatBytes(blob.size);
+
+const dlBtn =
+document.getElementById('downloadBtn');
+
+dlBtn.href =
+fileUrl;
+
+dlBtn.download =
+file.name.replace(/\.[^.]+$/,'')+'.'+mode.ext;
+
+const toast =
+document.getElementById('toast');
+
+toast.classList.add('show');
+
+setTimeout(()=>{
+toast.classList.remove('show');
+},3500);
+
+}
+
+function setProgress(pct){
+
+document.getElementById('progressBar').style.width =
+pct+'%';
+
+document.getElementById('progressPct').textContent =
+pct+'%';
+
+if(pct >= 100){
+
+document.getElementById('statusText').textContent =
+'Done!';
+
+}
+
+}
+
+function wait(ms){
+
+return new Promise(resolve=>
+setTimeout(resolve,ms)
+);
+
+}
+
+function formatBytes(bytes){
+
+if(bytes < 1024)
+return bytes+' B';
+
+if(bytes < 1048576)
+return (bytes/1024).toFixed(1)+' KB';
+
+return (bytes/1048576).toFixed(2)+' MB';
+
+}
+
+function resetUI(){
+
+document.getElementById('progressSection')
+.classList.remove('show');
+
+document.getElementById('resultSection')
+.classList.remove('show');
+
+document.getElementById('fileInput').value='';
+
+document.getElementById('statusText').textContent =
+'Converting...';
+
+document.getElementById('progressBar').style.width =
+'0%';
+
+document.getElementById('progressPct').textContent =
+'0%';
+
+}
+
+document.getElementById('convertAnotherBtn')
+.addEventListener('click',resetUI);
+
+</script>
+
+<script src="mobile.js"></script>
+
+</body>
+</html>

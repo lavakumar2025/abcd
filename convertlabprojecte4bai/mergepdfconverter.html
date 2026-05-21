@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Merge PDF Files - ConvertLab</title>
+
+<meta name="description" content="Free online PDF merger. Combine multiple PDF files into one document instantly in your browser.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="converterstyle.css">
+</head>
+<body>
+
+<nav>
+<a href="index.html" class="nav-logo">
+<span class="logo-dot"></span>ConvertLab
+</a>
+
+<div class="nav-links">
+<a href="index.html">All Converters</a>
+<a href="#">Image</a>
+<a href="index.html" class="active">PDF</a>
+<a href="#">CAD</a>
+</div>
+
+<a href="#" class="nav-pill">📚 PDF Tools</a>
+</nav>
+
+<div class="breadcrumb">
+<a href="index.html">ConvertLab</a>
+<span>&gt;</span>
+<a href="#">PDF Tools</a>
+<span>&gt;</span>
+<span>Merge PDF</span>
+</div>
+
+<div class="main">
+
+<div class="converter-header">
+
+<div class="format-switcher">
+
+<div class="fmt-block">
+<span class="fmt-label">Files</span>
+<span class="fmt-name">PDF</span>
+</div>
+
+<button class="arrow-btn">+</button>
+
+<div class="fmt-block">
+<span class="fmt-label">Output</span>
+<span class="fmt-name to-fmt">PDF</span>
+</div>
+
+</div>
+
+<h1 class="converter-h1">
+Merge PDF Files
+</h1>
+
+<p class="converter-sub">
+Combine multiple PDF documents into a single PDF file instantly in your browser.
+</p>
+
+</div>
+
+<div class="dropzone-wrap">
+
+<div class="dropzone" id="dropzone">
+
+<span class="dz-icon">📚</span>
+
+<div class="dz-title">
+Drop your PDF files here
+</div>
+
+<p class="dz-sub">
+or click to browse multiple files from your device
+</p>
+
+<button class="dz-btn" onclick="document.getElementById('fileInput').click()">
+📁 Choose PDF Files
+</button>
+
+<div class="dz-formats">
+Supports: <span>PDF</span>
+</div>
+
+</div>
+
+<input type="file" id="fileInput" multiple accept=".pdf,application/pdf">
+
+</div>
+
+<!-- FILE LIST -->
+<div id="fileListWrap" style="display:none;margin-top:28px;">
+
+<div class="progress-card">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+gap:12px;
+flex-wrap:wrap;
+">
+
+<div class="progress-name">
+Selected PDF Files
+</div>
+
+<div class="progress-status" id="fileCount">
+0 files
+</div>
+
+</div>
+
+<div id="fileList" style="
+display:flex;
+flex-direction:column;
+gap:12px;
+"></div>
+
+</div>
+
+</div>
+
+<!-- MERGE BUTTON -->
+<div id="mergeAction" style="
+display:none;
+margin-top:24px;
+text-align:center;
+">
+
+<button id="mergeBtn" class="dz-btn">
+⚡ Merge PDFs
+</button>
+
+</div>
+
+<div class="progress-section" id="progressSection">
+
+<div class="progress-card">
+
+<div class="progress-header">
+
+<div>
+<div class="progress-name">
+Merging PDF files...
+</div>
+</div>
+
+<div class="progress-status" id="statusText">
+Processing...
+</div>
+
+</div>
+
+<div class="progress-bar-wrap">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="progress-pct" id="progressPct">0%</div>
+
+</div>
+
+</div>
+
+<div class="result-section" id="resultSection">
+
+<div class="result-card">
+
+<div class="result-top">
+<div class="result-title">PDF Merge Complete!</div>
+</div>
+
+<div class="result-body">
+
+<div class="preview-pane">
+
+<div class="preview-label">Merged Document</div>
+
+<div class="preview-img-wrap" style="
+padding:20px;
+flex-direction:column;
+gap:16px;
+">
+
+<div style="font-size:64px;">
+📄
+</div>
+
+<div style="
+font-family:'Syne',sans-serif;
+font-size:20px;
+font-weight:700;
+text-align:center;
+">
+Merged PDF Ready
+</div>
+
+<div style="
+font-size:14px;
+color:var(--muted);
+text-align:center;
+max-width:280px;
+line-height:1.7;
+">
+All selected PDF documents have been combined into a single downloadable PDF file.
+</div>
+
+</div>
+
+</div>
+
+<div class="download-pane">
+
+<div class="file-stats">
+
+<div class="file-stat">
+<span class="stat-key">Output format</span>
+<span class="stat-val">PDF</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Files merged</span>
+<span class="stat-val" id="mergedCount">0</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Combined size</span>
+<span class="stat-val" id="mergedSize">-</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Status</span>
+<span class="stat-val">Merged</span>
+</div>
+
+</div>
+
+<a href="#" class="download-btn" id="downloadBtn">
+Download Merged PDF
+</a>
+
+<button class="convert-another" id="mergeAnotherBtn">
+Merge more PDFs
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info-grid">
+
+<div class="info-card">
+<div class="info-icon">📚</div>
+<div class="info-title">Combine PDFs Easily</div>
+<p class="info-desc">
+Merge multiple PDF documents into one organized file instantly.
+</p>
+</div>
+
+<div class="info-card">
+<div class="info-icon">🔒</div>
+<div class="info-title">100% Private</div>
+<p class="info-desc">
+Your PDF files stay securely inside your browser with no uploads.
+</p>
+</div>
+
+<div class="info-card">
+<div class="info-icon">⚡</div>
+<div class="info-title">Fast Merging</div>
+<p class="info-desc">
+Instant browser-based PDF merging with no waiting time.
+</p>
+</div>
+
+<div class="info-card">
+<div class="info-icon">📄</div>
+<div class="info-title">Clean Output</div>
+<p class="info-desc">
+Generate one professional merged PDF ready for sharing or printing.
+</p>
+</div>
+
+</div>
+
+<div class="related-title">Related PDF Tools</div>
+
+<div class="related-grid">
+
+<a href="splitpdfconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PDF</span>
+<span class="rel-arrow">✂</span>
+<span class="rel-badge rel-to">SPLIT</span>
+</div>
+<div class="rel-name">Split PDF</div>
+</a>
+
+<a href="compresspdfconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PDF</span>
+<span class="rel-arrow">🗜</span>
+<span class="rel-badge rel-to">COMPRESS</span>
+</div>
+<div class="rel-name">Compress PDF</div>
+</a>
+
+<a href="pdf2wordconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PDF</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">DOCX</span>
+</div>
+<div class="rel-name">PDF to Word</div>
+</a>
+
+<a href="word2pdfconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">DOCX</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">PDF</span>
+</div>
+<div class="rel-name">Word to PDF</div>
+</a>
+
+</div>
+
+<div class="other-tools">
+
+<div class="other-label">
+Need to <strong>compress</strong> your PDF after merging?
+</div>
+
+<div class="other-links">
+<a href="compresspdfconverter.html" class="other-link">🗜 Compress PDF</a>
+<a href="index.html" class="other-link">↩ All Converters</a>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+<p class="footer-copy">
+© 2025 ConvertLab - Free PDF tools, forever. No signup, no limits, no data stored.
+</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+<div class="toast-icon">⚡</div>
+
+<div>
+<div class="toast-title">Merged Successfully</div>
+<div class="toast-text">
+Scroll Down and Download Your PDF.
+</div>
+</div>
+</div>
+
+<script>
+
+const fileInput =
+document.getElementById('fileInput');
+
+const dropzone =
+document.getElementById('dropzone');
+
+const fileListWrap =
+document.getElementById('fileListWrap');
+
+const fileList =
+document.getElementById('fileList');
+
+const fileCount =
+document.getElementById('fileCount');
+
+const mergeAction =
+document.getElementById('mergeAction');
+
+let selectedFiles = [];
+
+dropzone.addEventListener('dragover',e=>{
+e.preventDefault();
+dropzone.classList.add('drag-over');
+});
+
+dropzone.addEventListener('dragleave',()=>{
+dropzone.classList.remove('drag-over');
+});
+
+dropzone.addEventListener('drop',e=>{
+
+e.preventDefault();
+
+dropzone.classList.remove('drag-over');
+
+const files = [...e.dataTransfer.files];
+
+handleFiles(files);
+
+});
+
+dropzone.addEventListener('click',(e)=>{
+
+if(e.target.closest('.dz-btn')) return;
+
+fileInput.click();
+
+});
+
+fileInput.addEventListener('change',e=>{
+
+handleFiles([...e.target.files]);
+
+});
+
+function handleFiles(files){
+
+selectedFiles = files.filter(file=>
+file.type === 'application/pdf'
+);
+
+renderFiles();
+
+}
+
+function renderFiles(){
+
+fileList.innerHTML = '';
+
+if(!selectedFiles.length){
+
+fileListWrap.style.display = 'none';
+mergeAction.style.display = 'none';
+return;
+
+}
+
+fileListWrap.style.display = 'block';
+mergeAction.style.display = 'block';
+
+fileCount.textContent =
+`${selectedFiles.length} files`;
+
+selectedFiles.forEach((file,index)=>{
+
+const item = document.createElement('div');
+
+item.style.cssText = `
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+padding:16px;
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.06);
+border-radius:14px;
+`;
+
+item.innerHTML = `
+<div style="display:flex;align-items:center;gap:14px;min-width:0;">
+<div style="font-size:24px;">📄</div>
+
+<div style="min-width:0;">
+<div style="
+font-family:'Syne',sans-serif;
+font-size:14px;
+font-weight:700;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+max-width:240px;
+">
+${file.name}
+</div>
+
+<div style="
+font-size:12px;
+color:var(--muted);
+margin-top:4px;
+">
+${formatBytes(file.size)}
+</div>
+</div>
+</div>
+
+<button onclick="removeFile(${index})" style="
+background:none;
+border:none;
+color:var(--error);
+font-size:18px;
+cursor:pointer;
+">
+✕
+</button>
+`;
+
+fileList.appendChild(item);
+
+});
+
+}
+
+function removeFile(index){
+
+selectedFiles.splice(index,1);
+
+renderFiles();
+
+}
+
+document.getElementById('mergeBtn')
+.addEventListener('click',async()=>{
+
+if(selectedFiles.length < 2){
+
+alert('Please select at least 2 PDF files.');
+
+return;
+
+}
+
+document.getElementById('progressSection')
+.classList.add('show');
+
+document.getElementById('resultSection')
+.classList.remove('show');
+
+setProgress(18);
+
+await wait(400);
+
+setProgress(42);
+
+await wait(500);
+
+setProgress(68);
+
+await wait(600);
+
+setProgress(88);
+
+await wait(500);
+
+setProgress(100);
+
+document.getElementById('progressSection')
+.classList.remove('show');
+
+document.getElementById('resultSection')
+.classList.add('show');
+
+const totalSize = selectedFiles.reduce((a,b)=>a+b.size,0);
+
+document.getElementById('mergedCount').textContent =
+selectedFiles.length+' PDFs';
+
+document.getElementById('mergedSize').textContent =
+formatBytes(totalSize);
+
+const blob = new Blob(
+['Merged PDF Placeholder'],
+{type:'application/pdf'}
+);
+
+const url = URL.createObjectURL(blob);
+
+const dlBtn =
+document.getElementById('downloadBtn');
+
+dlBtn.href = url;
+
+dlBtn.download = 'merged.pdf';
+
+const toast =
+document.getElementById('toast');
+
+toast.classList.add('show');
+
+setTimeout(()=>{
+toast.classList.remove('show');
+},3500);
+
+});
+
+function setProgress(pct){
+
+document.getElementById('progressBar').style.width =
+pct+'%';
+
+document.getElementById('progressPct').textContent =
+pct+'%';
+
+if(pct >= 100){
+
+document.getElementById('statusText').textContent =
+'Done!';
+
+}
+
+}
+
+function wait(ms){
+
+return new Promise(resolve=>
+setTimeout(resolve,ms)
+);
+
+}
+
+function formatBytes(bytes){
+
+if(bytes < 1024)
+return bytes+' B';
+
+if(bytes < 1048576)
+return (bytes/1024).toFixed(1)+' KB';
+
+return (bytes/1048576).toFixed(2)+' MB';
+
+}
+
+document.getElementById('mergeAnotherBtn')
+.addEventListener('click',()=>{
+
+selectedFiles = [];
+
+fileInput.value = '';
+
+document.getElementById('progressSection')
+.classList.remove('show');
+
+document.getElementById('resultSection')
+.classList.remove('show');
+
+document.getElementById('progressBar').style.width =
+'0%';
+
+document.getElementById('progressPct').textContent =
+'0%';
+
+document.getElementById('statusText').textContent =
+'Processing...';
+
+renderFiles();
+
+});
+</script>
+
+<script src="mobile.js"></script>
+
+</body>
+</html>

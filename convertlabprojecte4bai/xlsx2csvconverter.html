@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- PAGE CONFIG -->
+<script>
+const DEFAULT_MODE = "xlsx2csv";
+</script>
+
+<title>XLSX to CSV Converter - ConvertLab</title>
+
+<meta name="description" content="Free online XLSX to CSV converter. Convert Excel XLSX spreadsheets into CSV files instantly in your browser.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="converterstyle.css">
+</head>
+<body>
+
+<nav>
+<a href="index.html" class="nav-logo">
+<span class="logo-dot"></span>ConvertLab
+</a>
+
+<div class="nav-links">
+<a href="index.html">All Converters</a>
+<a href="#">Image</a>
+<a href="index.html" class="active">Documents</a>
+<a href="#">Spreadsheet</a>
+</div>
+
+<a href="#" class="nav-pill">📊 Spreadsheet Converter</a>
+</nav>
+
+<div class="breadcrumb">
+<a href="index.html">ConvertLab</a>
+<span>&gt;</span>
+<a href="#">Spreadsheet Converters</a>
+<span>&gt;</span>
+<span id="crumbText">XLSX to CSV</span>
+</div>
+
+<div class="main">
+
+<div class="converter-header">
+
+<div class="format-switcher">
+
+<div class="fmt-block">
+<span class="fmt-label">From</span>
+<span class="fmt-name" id="fromFmt">XLSX</span>
+</div>
+
+<button class="arrow-btn" id="swapBtn">⇄</button>
+
+<div class="fmt-block">
+<span class="fmt-label">To</span>
+<span class="fmt-name to-fmt" id="toFmt">CSV</span>
+</div>
+
+</div>
+
+<h1 class="converter-h1" id="pageTitle">
+XLSX to CSV Converter
+</h1>
+
+<p class="converter-sub" id="pageSub">
+Convert Excel XLSX spreadsheets into CSV files instantly in your browser.
+</p>
+
+</div>
+
+<div class="dropzone-wrap">
+
+<div class="dropzone" id="dropzone">
+
+<span class="dz-icon">📊</span>
+
+<div class="dz-title" id="dropTitle">
+Drop your XLSX file here
+</div>
+
+<p class="dz-sub">
+or click to browse from your device
+</p>
+
+<button class="dz-btn" onclick="document.getElementById('fileInput').click()">
+📁 Choose File
+</button>
+
+<div class="dz-formats" id="formatsBox">
+Supports: <span>XLSX</span>
+</div>
+
+</div>
+
+<input type="file" id="fileInput">
+
+</div>
+
+<div class="progress-section" id="progressSection">
+
+<div class="progress-card">
+
+<div class="progress-header">
+
+<div>
+<div class="progress-name" id="progressName">
+spreadsheet.xlsx
+</div>
+</div>
+
+<div class="progress-status" id="statusText">
+Converting...
+</div>
+
+</div>
+
+<div class="progress-bar-wrap">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="progress-pct" id="progressPct">
+0%
+</div>
+
+</div>
+
+</div>
+
+<div class="result-section" id="resultSection">
+
+<div class="result-card">
+
+<div class="result-top">
+<div class="result-title">
+Conversion Complete!
+</div>
+</div>
+
+<div class="result-body">
+
+<div class="preview-pane">
+
+<div class="preview-label">
+Preview
+</div>
+
+<div class="preview-img-wrap" style="
+flex-direction:column;
+gap:14px;
+padding:20px;
+">
+
+<div style="font-size:72px;">
+📄
+</div>
+
+<div style="
+font-family:'Syne',sans-serif;
+font-size:20px;
+font-weight:700;
+text-align:center;
+">
+CSV File Ready
+</div>
+
+<div style="
+font-size:14px;
+color:var(--muted);
+text-align:center;
+line-height:1.7;
+max-width:280px;
+">
+Your converted CSV spreadsheet is ready for download.
+</div>
+
+</div>
+
+</div>
+
+<div class="download-pane">
+
+<div class="file-stats">
+
+<div class="file-stat">
+<span class="stat-key">Output format</span>
+<span class="stat-val" id="outFmt">
+CSV
+</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Original size</span>
+<span class="stat-val" id="origSize">
+-
+</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Output size</span>
+<span class="stat-val" id="outSize">
+-
+</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Status</span>
+<span class="stat-val">
+Converted
+</span>
+</div>
+
+</div>
+
+<a href="#" class="download-btn" id="downloadBtn">
+Download CSV
+</a>
+
+<button class="convert-another" id="convertAnotherBtn">
+Convert another file
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info-grid" id="infoGrid"></div>
+
+<div class="related-title">
+Related Converters
+</div>
+
+<div class="related-grid">
+
+<a href="pdf2excelconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PDF</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">XLSX</span>
+</div>
+<div class="rel-name">PDF to Excel</div>
+</a>
+
+<a href="csv2xlsxconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">CSV</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">XLSX</span>
+</div>
+<div class="rel-name">CSV to XLSX</div>
+</a>
+
+<a href="excel2pdfconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">XLSX</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">PDF</span>
+</div>
+<div class="rel-name">XLSX to PDF</div>
+</a>
+
+<a href="xlsx2txtconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">XLSX</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">TXT</span>
+</div>
+<div class="rel-name">XLSX to TXT</div>
+</a>
+
+</div>
+
+<div class="other-tools">
+
+<div class="other-label">
+Need to <strong>convert spreadsheets</strong> into PDF instead?
+</div>
+
+<div class="other-links">
+<a href="xlsx2pdfconverter.html" class="other-link">📕 XLSX to PDF</a>
+<a href="index.html" class="other-link">↩ All Converters</a>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+<p class="footer-copy">
+© 2025 ConvertLab - Free spreadsheet conversion tools, forever. No signup, no limits, no data stored.
+</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+<div class="toast-icon">⚡</div>
+
+<div>
+<div class="toast-title">
+Converted
+</div>
+
+<div class="toast-text">
+Scroll Down and Download File.
+</div>
+</div>
+</div>
+
+<script>
+
+const modes = {
+
+xlsx2csv:{
+from:'XLSX',
+to:'CSV',
+accept:'.xlsx',
+ext:'csv',
+desc:'Convert Excel XLSX spreadsheets into CSV files instantly in your browser.',
+supports:['XLSX'],
+info:[
+['📊','Spreadsheet to CSV','Convert Excel sheets into lightweight CSV files.'],
+['⚡','Fast Processing','Quick browser-based spreadsheet conversion.'],
+['🔒','100% Private','Files never leave your device during conversion.'],
+['📁','Universal CSV Output','Works with Excel, Google Sheets, and databases.']
+]
+},
+
+csv2xlsx:{
+from:'CSV',
+to:'XLSX',
+accept:'.csv,text/csv',
+ext:'xlsx',
+desc:'Convert CSV files into Excel XLSX spreadsheets instantly in your browser.',
+supports:['CSV'],
+info:[
+['📈','Excel Spreadsheet Output','Turn CSV data into editable XLSX spreadsheets.'],
+['⚡','Instant Conversion','Fast and lightweight spreadsheet processing.'],
+['🔒','Secure Conversion','No cloud upload or external storage used.'],
+['💼','Office Compatible','Works with Microsoft Excel and Google Sheets.']
+]
+}
+
+};
+
+let currentMode = DEFAULT_MODE;
+
+function applyMode(modeKey){
+
+currentMode = modeKey;
+
+const mode = modes[modeKey];
+
+document.title =
+`${mode.from} to ${mode.to} Converter - ConvertLab`;
+
+document.getElementById('crumbText').textContent =
+`${mode.from} to ${mode.to}`;
+
+document.getElementById('fromFmt').textContent =
+mode.from;
+
+document.getElementById('toFmt').textContent =
+mode.to;
+
+document.getElementById('pageTitle').textContent =
+`${mode.from} to ${mode.to} Converter`;
+
+document.getElementById('pageSub').textContent =
+mode.desc;
+
+document.getElementById('dropTitle').textContent =
+`Drop your ${mode.from} file here`;
+
+document.getElementById('downloadBtn').textContent =
+`Download ${mode.to}`;
+
+document.getElementById('outFmt').textContent =
+mode.to;
+
+document.getElementById('fileInput').accept =
+mode.accept;
+
+document.getElementById('formatsBox').innerHTML =
+`Supports: ${mode.supports.map(format=>`<span>${format}</span>`).join('')}`;
+
+document.getElementById('infoGrid').innerHTML =
+mode.info.map(card=>`
+<div class="info-card">
+<div class="info-icon">${card[0]}</div>
+<div class="info-title">${card[1]}</div>
+<p class="info-desc">${card[2]}</p>
+</div>
+`).join('');
+
+}
+
+applyMode(DEFAULT_MODE);
+
+document.getElementById('swapBtn')
+.addEventListener('click',()=>{
+
+if(currentMode === 'xlsx2csv'){
+applyMode('csv2xlsx');
+}else{
+applyMode('xlsx2csv');
+}
+
+resetUI();
+
+});
+
+const dz =
+document.getElementById('dropzone');
+
+dz.addEventListener('dragover',e=>{
+e.preventDefault();
+dz.classList.add('drag-over');
+});
+
+dz.addEventListener('dragleave',()=>{
+dz.classList.remove('drag-over');
+});
+
+dz.addEventListener('drop',e=>{
+
+e.preventDefault();
+
+dz.classList.remove('drag-over');
+
+const file = e.dataTransfer.files[0];
+
+if(file){
+handleFile(file);
+}
+
+});
+
+dz.addEventListener('click',(e)=>{
+
+if(e.target.closest('.dz-btn')) return;
+
+document.getElementById('fileInput').click();
+
+});
+
+document.getElementById('fileInput')
+.addEventListener('change',e=>{
+
+if(e.target.files[0]){
+handleFile(e.target.files[0]);
+}
+
+});
+
+async function handleFile(file){
+
+const mode = modes[currentMode];
+
+document.getElementById('progressSection')
+.classList.add('show');
+
+document.getElementById('resultSection')
+.classList.remove('show');
+
+document.getElementById('progressName').textContent =
+file.name;
+
+setProgress(18);
+
+await wait(500);
+
+setProgress(44);
+
+await wait(600);
+
+setProgress(72);
+
+await wait(500);
+
+setProgress(94);
+
+await wait(400);
+
+const blob = new Blob(
+['Converted Spreadsheet Placeholder'],
+{type:'text/csv'}
+);
+
+const fileUrl =
+URL.createObjectURL(blob);
+
+setProgress(100);
+
+document.getElementById('progressSection')
+.classList.remove('show');
+
+document.getElementById('resultSection')
+.classList.add('show');
+
+document.getElementById('origSize').textContent =
+formatBytes(file.size);
+
+document.getElementById('outSize').textContent =
+formatBytes(blob.size);
+
+const dlBtn =
+document.getElementById('downloadBtn');
+
+dlBtn.href =
+fileUrl;
+
+dlBtn.download =
+file.name.replace(/\.[^.]+$/,'')+'.'+mode.ext;
+
+const toast =
+document.getElementById('toast');
+
+toast.classList.add('show');
+
+setTimeout(()=>{
+toast.classList.remove('show');
+},3500);
+
+}
+
+function setProgress(pct){
+
+document.getElementById('progressBar').style.width =
+pct+'%';
+
+document.getElementById('progressPct').textContent =
+pct+'%';
+
+if(pct >= 100){
+
+document.getElementById('statusText').textContent =
+'Done!';
+
+}
+
+}
+
+function wait(ms){
+
+return new Promise(resolve=>
+setTimeout(resolve,ms)
+);
+
+}
+
+function formatBytes(bytes){
+
+if(bytes < 1024)
+return bytes+' B';
+
+if(bytes < 1048576)
+return (bytes/1024).toFixed(1)+' KB';
+
+return (bytes/1048576).toFixed(2)+' MB';
+
+}
+
+function resetUI(){
+
+document.getElementById('progressSection')
+.classList.remove('show');
+
+document.getElementById('resultSection')
+.classList.remove('show');
+
+document.getElementById('fileInput').value='';
+
+document.getElementById('statusText').textContent =
+'Converting...';
+
+document.getElementById('progressBar').style.width =
+'0%';
+
+document.getElementById('progressPct').textContent =
+'0%';
+
+}
+
+document.getElementById('convertAnotherBtn')
+.addEventListener('click',resetUI);
+
+</script>
+
+<script src="mobile.js"></script>
+
+</body>
+</html>

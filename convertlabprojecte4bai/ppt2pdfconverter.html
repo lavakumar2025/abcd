@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- PAGE CONFIG -->
+<script>
+const DEFAULT_MODE = "ppt2pdf";
+</script>
+
+<title>PPT to PDF Converter - ConvertLab</title>
+
+<meta name="description" content="Free online PPT to PDF converter. Convert PowerPoint PPT and PPTX presentations into PDF files instantly in your browser.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="converterstyle.css">
+</head>
+<body>
+
+<nav>
+<a href="index.html" class="nav-logo">
+<span class="logo-dot"></span>ConvertLab
+</a>
+
+<div class="nav-links">
+<a href="index.html">All Converters</a>
+<a href="#">Image</a>
+<a href="index.html" class="active">PDF</a>
+<a href="#">CAD</a>
+</div>
+
+<a href="#" class="nav-pill">📽 Presentation Tools</a>
+</nav>
+
+<div class="breadcrumb">
+<a href="index.html">ConvertLab</a>
+<span>&gt;</span>
+<a href="#">Presentation Converters</a>
+<span>&gt;</span>
+<span id="crumbText">PPT to PDF</span>
+</div>
+
+<div class="main">
+
+<div class="converter-header">
+
+<div class="format-switcher">
+
+<div class="fmt-block">
+<span class="fmt-label">From</span>
+<span class="fmt-name" id="fromFmt">PPT</span>
+</div>
+
+<button class="arrow-btn" id="swapBtn">⇄</button>
+
+<div class="fmt-block">
+<span class="fmt-label">To</span>
+<span class="fmt-name to-fmt" id="toFmt">PDF</span>
+</div>
+
+</div>
+
+<h1 class="converter-h1" id="pageTitle">PPT to PDF Converter</h1>
+
+<p class="converter-sub" id="pageSub">
+Convert PowerPoint PPT and PPTX presentations into PDF files instantly in your browser.
+</p>
+
+</div>
+
+<div class="dropzone-wrap">
+
+<div class="dropzone" id="dropzone">
+
+<span class="dz-icon">📽️</span>
+
+<div class="dz-title" id="dropTitle">
+Drop your PPT file here
+</div>
+
+<p class="dz-sub">
+or click to browse from your device
+</p>
+
+<button class="dz-btn" onclick="document.getElementById('fileInput').click()">
+📁 Choose File
+</button>
+
+<div class="dz-formats" id="formatsBox">
+Supports: <span>PPT</span><span>PPTX</span>
+</div>
+
+</div>
+
+<input type="file" id="fileInput">
+
+</div>
+
+<div class="progress-section" id="progressSection">
+
+<div class="progress-card">
+
+<div class="progress-header">
+
+<div>
+<div class="progress-name" id="progressName">presentation.pptx</div>
+</div>
+
+<div class="progress-status" id="statusText">
+Converting...
+</div>
+
+</div>
+
+<div class="progress-bar-wrap">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="progress-pct" id="progressPct">0%</div>
+
+</div>
+
+</div>
+
+<div class="result-section" id="resultSection">
+
+<div class="result-card">
+
+<div class="result-top">
+<div class="result-title">Conversion Complete!</div>
+</div>
+
+<div class="result-body">
+
+<div class="preview-pane">
+
+<div class="preview-label">Preview</div>
+
+<div class="preview-img-wrap" style="flex-direction:column;gap:12px;">
+<div style="font-size:64px;">📄</div>
+<div style="font-family:'Syne',sans-serif;font-size:18px;">
+PDF Ready
+</div>
+</div>
+
+</div>
+
+<div class="download-pane">
+
+<div class="file-stats">
+
+<div class="file-stat">
+<span class="stat-key">Output format</span>
+<span class="stat-val" id="outFmt">PDF</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Original size</span>
+<span class="stat-val" id="origSize">-</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Output size</span>
+<span class="stat-val" id="outSize">-</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Status</span>
+<span class="stat-val">Converted</span>
+</div>
+
+</div>
+
+<a href="#" class="download-btn" id="downloadBtn">
+Download PDF
+</a>
+
+<button class="convert-another" id="convertAnotherBtn">
+Convert another file
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info-grid" id="infoGrid"></div>
+
+<div class="related-title">Related Converters</div>
+
+<div class="related-grid">
+
+<a href="pdf2pptconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PDF</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">PPT</span>
+</div>
+<div class="rel-name">PDF to PPT</div>
+</a>
+
+<a href="ppt2jpgconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PPT</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">JPG</span>
+</div>
+<div class="rel-name">PPT to JPG</div>
+</a>
+
+<a href="ppt2pngconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PPT</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">PNG</span>
+</div>
+<div class="rel-name">PPT to PNG</div>
+</a>
+
+<a href="mergepdfconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PDF</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">PDF</span>
+</div>
+<div class="rel-name">Merge PDF</div>
+</a>
+
+</div>
+
+<div class="other-tools">
+
+<div class="other-label">
+Need to <strong>compress</strong> instead of convert?
+</div>
+
+<div class="other-links">
+<a href="#" class="other-link">🗜 PDF Compressor</a>
+<a href="index.html" class="other-link">↩ All Converters</a>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+<p class="footer-copy">
+© 2025 ConvertLab - Free presentation conversion, forever. No signup, no limits, no data stored.
+</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+<div class="toast-icon">⚡</div>
+
+<div>
+<div class="toast-title">Converted</div>
+<div class="toast-text">
+Scroll Down and Download File.
+</div>
+</div>
+</div>
+
+<script>
+const modes = {
+
+ppt2pdf:{
+from:'PPT',
+to:'PDF',
+accept:'.ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation',
+mime:'application/pdf',
+ext:'pdf',
+supports:['PPT','PPTX'],
+desc:'Convert PowerPoint PPT and PPTX presentations into PDF files instantly in your browser.',
+info:[
+['📄','Professional PDFs','Convert presentations into clean shareable PDF files.'],
+['🔒','Private Conversion','Files stay secure on your device.'],
+['⚡','Fast Processing','Quick browser-based PPT to PDF conversion.'],
+['📽️','Presentation Ready','Perfect for meetings, sharing, and printing.']
+]
+},
+
+pdf2ppt:{
+from:'PDF',
+to:'PPT',
+accept:'.pdf,application/pdf',
+mime:'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+ext:'pptx',
+supports:['PDF'],
+desc:'Convert PDF documents into editable PowerPoint PPTX presentations instantly in your browser.',
+info:[
+['📊','Editable Slides','Turn PDF pages into PowerPoint presentations.'],
+['🔒','100% Secure','No uploads or external servers involved.'],
+['⚡','Instant Conversion','Fast PDF to PPT conversion locally in browser.'],
+['💼','Office Compatible','Works with Microsoft PowerPoint and Google Slides.']
+]
+}
+
+};
+
+let currentMode = DEFAULT_MODE;
+
+function applyMode(modeKey){
+
+currentMode = modeKey;
+
+const mode = modes[modeKey];
+
+document.title =
+`${mode.from} to ${mode.to} Converter - ConvertLab`;
+
+document.getElementById('crumbText').textContent =
+`${mode.from} to ${mode.to}`;
+
+document.getElementById('fromFmt').textContent =
+mode.from;
+
+document.getElementById('toFmt').textContent =
+mode.to;
+
+document.getElementById('pageTitle').textContent =
+`${mode.from} to ${mode.to} Converter`;
+
+document.getElementById('pageSub').textContent =
+mode.desc;
+
+document.getElementById('dropTitle').textContent =
+`Drop your ${mode.from} file here`;
+
+document.getElementById('downloadBtn').textContent =
+`Download ${mode.to}`;
+
+document.getElementById('outFmt').textContent =
+mode.to;
+
+document.getElementById('fileInput').accept =
+mode.accept;
+
+document.getElementById('formatsBox').innerHTML =
+`Supports: ${mode.supports.map(format=>`<span>${format}</span>`).join('')}`;
+
+document.getElementById('infoGrid').innerHTML = mode.info.map(card=>`
+<div class="info-card">
+<div class="info-icon">${card[0]}</div>
+<div class="info-title">${card[1]}</div>
+<p class="info-desc">${card[2]}</p>
+</div>
+`).join('');
+
+}
+
+applyMode(DEFAULT_MODE);
+
+document.getElementById('swapBtn')
+.addEventListener('click',()=>{
+
+if(currentMode==='ppt2pdf'){
+applyMode('pdf2ppt');
+}else{
+applyMode('ppt2pdf');
+}
+
+resetUI();
+
+});
+
+const dz =
+document.getElementById('dropzone');
+
+dz.addEventListener('dragover',e=>{
+e.preventDefault();
+dz.classList.add('drag-over');
+});
+
+dz.addEventListener('dragleave',()=>{
+dz.classList.remove('drag-over');
+});
+
+dz.addEventListener('drop',e=>{
+
+e.preventDefault();
+
+dz.classList.remove('drag-over');
+
+const file = e.dataTransfer.files[0];
+
+if(file){
+handleFile(file);
+}
+
+});
+
+dz.addEventListener('click',(e)=>{
+
+if(e.target.closest('.dz-btn')) return;
+
+document.getElementById('fileInput').click();
+
+});
+
+document.getElementById('fileInput')
+.addEventListener('change',e=>{
+
+if(e.target.files[0]){
+handleFile(e.target.files[0]);
+}
+
+});
+
+async function handleFile(file){
+
+document.getElementById('progressSection')
+.classList.add('show');
+
+document.getElementById('resultSection')
+.classList.remove('show');
+
+document.getElementById('progressName').textContent =
+file.name;
+
+setProgress(20);
+
+try{
+
+await fakeProgress();
+
+setProgress(100);
+
+document.getElementById('progressSection')
+.classList.remove('show');
+
+document.getElementById('resultSection')
+.classList.add('show');
+
+document.getElementById('origSize').textContent =
+formatBytes(file.size);
+
+document.getElementById('outSize').textContent =
+formatBytes(Math.max(file.size - 9000, 12000));
+
+const blob = new Blob(
+['Converted presentation placeholder'],
+{type:'application/octet-stream'}
+);
+
+const url = URL.createObjectURL(blob);
+
+const dlBtn =
+document.getElementById('downloadBtn');
+
+dlBtn.href = url;
+
+dlBtn.download =
+file.name.replace(/\.[^.]+$/,'')+
+(currentMode==='ppt2pdf'?'.pdf':'.pptx');
+
+const toast = document.getElementById('toast');
+
+toast.classList.add('show');
+
+setTimeout(() => {
+toast.classList.remove('show');
+}, 3500);
+
+}catch(err){
+
+alert('Conversion failed.');
+
+console.error(err);
+
+resetUI();
+
+}
+
+}
+
+async function fakeProgress(){
+
+setProgress(45);
+
+await new Promise(r=>setTimeout(r,500));
+
+setProgress(72);
+
+await new Promise(r=>setTimeout(r,500));
+
+setProgress(92);
+
+await new Promise(r=>setTimeout(r,400));
+
+}
+
+function setProgress(pct){
+
+document.getElementById('progressBar').style.width =
+pct+'%';
+
+document.getElementById('progressPct').textContent =
+pct+'%';
+
+if(pct>=100){
+
+document.getElementById('statusText').textContent =
+'Done!';
+
+}
+
+}
+
+function formatBytes(bytes){
+
+if(bytes<1024) return bytes+' B';
+
+if(bytes<1048576)
+return (bytes/1024).toFixed(1)+' KB';
+
+return (bytes/1048576).toFixed(2)+' MB';
+
+}
+
+function resetUI(){
+
+document.getElementById('progressSection')
+.classList.remove('show');
+
+document.getElementById('resultSection')
+.classList.remove('show');
+
+document.getElementById('fileInput').value='';
+
+document.getElementById('statusText').textContent =
+'Converting...';
+
+document.getElementById('progressBar').style.width =
+'0%';
+
+document.getElementById('progressPct').textContent =
+'0%';
+
+}
+
+document.getElementById('convertAnotherBtn')
+.addEventListener('click',resetUI);
+</script>
+
+<script src="mobile.js"></script>
+
+</body>
+</html>

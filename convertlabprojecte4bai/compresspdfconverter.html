@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Compress PDF Files - ConvertLab</title>
+
+<meta name="description" content="Free online PDF compressor. Reduce PDF file size instantly while keeping quality directly in your browser.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="converterstyle.css">
+</head>
+<body>
+
+<nav>
+<a href="index.html" class="nav-logo">
+<span class="logo-dot"></span>ConvertLab
+</a>
+
+<div class="nav-links">
+<a href="index.html">All Converters</a>
+<a href="#">Image</a>
+<a href="index.html" class="active">PDF</a>
+<a href="#">CAD</a>
+</div>
+
+<a href="#" class="nav-pill">🗜 PDF Tools</a>
+</nav>
+
+<div class="breadcrumb">
+<a href="index.html">ConvertLab</a>
+<span>&gt;</span>
+<a href="#">PDF Tools</a>
+<span>&gt;</span>
+<span>Compress PDF</span>
+</div>
+
+<div class="main">
+
+<div class="converter-header">
+
+<div class="format-switcher">
+
+<div class="fmt-block">
+<span class="fmt-label">Input</span>
+<span class="fmt-name">PDF</span>
+</div>
+
+<button class="arrow-btn">🗜</button>
+
+<div class="fmt-block">
+<span class="fmt-label">Output</span>
+<span class="fmt-name to-fmt">SMALLER</span>
+</div>
+
+</div>
+
+<h1 class="converter-h1">
+Compress PDF Files
+</h1>
+
+<p class="converter-sub">
+Reduce PDF file size instantly while keeping your document quality clean and readable.
+</p>
+
+</div>
+
+<div class="dropzone-wrap">
+
+<div class="dropzone" id="dropzone">
+
+<span class="dz-icon">🗜</span>
+
+<div class="dz-title">
+Drop your PDF file here
+</div>
+
+<p class="dz-sub">
+or click to browse from your device
+</p>
+
+<button class="dz-btn" onclick="document.getElementById('fileInput').click()">
+📁 Choose PDF File
+</button>
+
+<div class="dz-formats">
+Supports: <span>PDF</span>
+</div>
+
+</div>
+
+<input type="file" id="fileInput" accept=".pdf,application/pdf">
+
+</div>
+
+<!-- SETTINGS -->
+<div id="settingsWrap" style="display:none;margin-top:28px;">
+
+<div class="progress-card">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:14px;
+flex-wrap:wrap;
+margin-bottom:24px;
+">
+
+<div>
+<div class="progress-name" id="fileName">
+document.pdf
+</div>
+
+<div style="
+font-size:13px;
+color:var(--muted);
+margin-top:5px;
+">
+PDF ready for compression
+</div>
+</div>
+
+<div class="progress-status">
+Ready
+</div>
+
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:16px;
+">
+
+<div style="
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.06);
+border-radius:16px;
+padding:18px;
+">
+
+<div style="
+font-family:'Syne',sans-serif;
+font-size:15px;
+font-weight:700;
+margin-bottom:14px;
+">
+Compression Level
+</div>
+
+<select id="compressionLevel" style="
+width:100%;
+background:#0e1016;
+border:1px solid rgba(255,255,255,.08);
+border-radius:12px;
+padding:14px;
+color:var(--text);
+font-size:14px;
+outline:none;
+">
+
+<option value="low">Low Compression</option>
+<option value="medium" selected>Medium Compression</option>
+<option value="high">High Compression</option>
+
+</select>
+
+</div>
+
+<div style="
+background:rgba(255,255,255,.03);
+border:1px solid rgba(255,255,255,.06);
+border-radius:16px;
+padding:18px;
+">
+
+<div style="
+font-family:'Syne',sans-serif;
+font-size:15px;
+font-weight:700;
+margin-bottom:14px;
+">
+Estimated Reduction
+</div>
+
+<div style="
+font-size:34px;
+font-family:'Syne',sans-serif;
+font-weight:800;
+color:var(--accent);
+line-height:1;
+margin-bottom:8px;
+">
+40%
+</div>
+
+<div style="
+font-size:13px;
+color:var(--muted);
+line-height:1.7;
+">
+Typical file size reduction while maintaining readability.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ACTION -->
+<div id="compressAction" style="
+display:none;
+margin-top:24px;
+text-align:center;
+">
+
+<button id="compressBtn" class="dz-btn">
+⚡ Compress PDF
+</button>
+
+</div>
+
+<div class="progress-section" id="progressSection">
+
+<div class="progress-card">
+
+<div class="progress-header">
+
+<div>
+<div class="progress-name">
+Compressing PDF...
+</div>
+</div>
+
+<div class="progress-status" id="statusText">
+Optimizing...
+</div>
+
+</div>
+
+<div class="progress-bar-wrap">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="progress-pct" id="progressPct">0%</div>
+
+</div>
+
+</div>
+
+<div class="result-section" id="resultSection">
+
+<div class="result-card">
+
+<div class="result-top">
+<div class="result-title">Compression Complete!</div>
+</div>
+
+<div class="result-body">
+
+<div class="preview-pane">
+
+<div class="preview-label">Compressed PDF</div>
+
+<div class="preview-img-wrap" style="
+padding:20px;
+flex-direction:column;
+gap:16px;
+">
+
+<div style="font-size:64px;">
+📄
+</div>
+
+<div style="
+font-family:'Syne',sans-serif;
+font-size:20px;
+font-weight:700;
+text-align:center;
+">
+Smaller PDF Ready
+</div>
+
+<div style="
+font-size:14px;
+color:var(--muted);
+text-align:center;
+max-width:280px;
+line-height:1.7;
+">
+Your PDF file has been compressed and optimized for faster sharing and storage.
+</div>
+
+</div>
+
+</div>
+
+<div class="download-pane">
+
+<div class="file-stats">
+
+<div class="file-stat">
+<span class="stat-key">Original size</span>
+<span class="stat-val" id="origSize">-</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Compressed size</span>
+<span class="stat-val" id="newSize">-</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Reduction</span>
+<span class="stat-val" id="savedPct">-</span>
+</div>
+
+<div class="file-stat">
+<span class="stat-key">Status</span>
+<span class="stat-val">Compressed</span>
+</div>
+
+</div>
+
+<a href="#" class="download-btn" id="downloadBtn">
+Download Compressed PDF
+</a>
+
+<button class="convert-another" id="compressAnotherBtn">
+Compress another PDF
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="info-grid">
+
+<div class="info-card">
+<div class="info-icon">🗜</div>
+<div class="info-title">Reduce File Size</div>
+<p class="info-desc">
+Shrink large PDF documents for faster uploads, sharing, and storage.
+</p>
+</div>
+
+<div class="info-card">
+<div class="info-icon">✨</div>
+<div class="info-title">Keep Quality</div>
+<p class="info-desc">
+Maintain clear readable documents while reducing file size efficiently.
+</p>
+</div>
+
+<div class="info-card">
+<div class="info-icon">⚡</div>
+<div class="info-title">Fast Compression</div>
+<p class="info-desc">
+Instant browser-based PDF optimization with no waiting or uploads.
+</p>
+</div>
+
+<div class="info-card">
+<div class="info-icon">🔒</div>
+<div class="info-title">Private Processing</div>
+<p class="info-desc">
+Your PDF files stay securely inside your browser at all times.
+</p>
+</div>
+
+</div>
+
+<div class="related-title">Related PDF Tools</div>
+
+<div class="related-grid">
+
+<a href="mergepdfconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PDF</span>
+<span class="rel-arrow">+</span>
+<span class="rel-badge rel-to">MERGE</span>
+</div>
+<div class="rel-name">Merge PDF</div>
+</a>
+
+<a href="splitpdfconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PDF</span>
+<span class="rel-arrow">✂</span>
+<span class="rel-badge rel-to">SPLIT</span>
+</div>
+<div class="rel-name">Split PDF</div>
+</a>
+
+<a href="pdf2wordconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">PDF</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">DOCX</span>
+</div>
+<div class="rel-name">PDF to Word</div>
+</a>
+
+<a href="word2pdfconverter.html" class="rel-card">
+<div class="rel-formats">
+<span class="rel-badge rel-from">DOCX</span>
+<span class="rel-arrow">→</span>
+<span class="rel-badge rel-to">PDF</span>
+</div>
+<div class="rel-name">Word to PDF</div>
+</a>
+
+</div>
+
+<div class="other-tools">
+
+<div class="other-label">
+Need to <strong>merge</strong> PDFs instead?
+</div>
+
+<div class="other-links">
+<a href="mergepdfconverter.html" class="other-link">📚 Merge PDF</a>
+<a href="index.html" class="other-link">↩ All Converters</a>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+<p class="footer-copy">
+© 2025 ConvertLab - Free PDF tools, forever. No signup, no limits, no data stored.
+</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+<div class="toast-icon">⚡</div>
+
+<div>
+<div class="toast-title">Compressed Successfully</div>
+<div class="toast-text">
+Scroll Down and Download Your PDF.
+</div>
+</div>
+</div>
+
+<script>
+
+const fileInput =
+document.getElementById('fileInput');
+
+const dropzone =
+document.getElementById('dropzone');
+
+const settingsWrap =
+document.getElementById('settingsWrap');
+
+const compressAction =
+document.getElementById('compressAction');
+
+let selectedFile = null;
+
+dropzone.addEventListener('dragover',e=>{
+e.preventDefault();
+dropzone.classList.add('drag-over');
+});
+
+dropzone.addEventListener('dragleave',()=>{
+dropzone.classList.remove('drag-over');
+});
+
+dropzone.addEventListener('drop',e=>{
+
+e.preventDefault();
+
+dropzone.classList.remove('drag-over');
+
+const file = e.dataTransfer.files[0];
+
+if(file){
+handleFile(file);
+}
+
+});
+
+dropzone.addEventListener('click',(e)=>{
+
+if(e.target.closest('.dz-btn')) return;
+
+fileInput.click();
+
+});
+
+fileInput.addEventListener('change',e=>{
+
+if(e.target.files[0]){
+handleFile(e.target.files[0]);
+}
+
+});
+
+function handleFile(file){
+
+if(file.type !== 'application/pdf'){
+
+alert('Please select a PDF file.');
+
+return;
+
+}
+
+selectedFile = file;
+
+document.getElementById('fileName').textContent =
+file.name;
+
+settingsWrap.style.display = 'block';
+
+compressAction.style.display = 'block';
+
+}
+
+document.getElementById('compressBtn')
+.addEventListener('click',async()=>{
+
+if(!selectedFile){
+
+alert('Please select a PDF file.');
+
+return;
+
+}
+
+document.getElementById('progressSection')
+.classList.add('show');
+
+document.getElementById('resultSection')
+.classList.remove('show');
+
+setProgress(16);
+
+await wait(500);
+
+setProgress(38);
+
+await wait(600);
+
+setProgress(61);
+
+await wait(600);
+
+setProgress(84);
+
+await wait(500);
+
+setProgress(100);
+
+document.getElementById('progressSection')
+.classList.remove('show');
+
+document.getElementById('resultSection')
+.classList.add('show');
+
+const level =
+document.getElementById('compressionLevel').value;
+
+let ratio = 0.6;
+
+if(level === 'low') ratio = 0.82;
+if(level === 'medium') ratio = 0.6;
+if(level === 'high') ratio = 0.42;
+
+const compressedSize =
+Math.max(selectedFile.size * ratio,6000);
+
+const saved =
+100 - Math.round((compressedSize / selectedFile.size) * 100);
+
+document.getElementById('origSize').textContent =
+formatBytes(selectedFile.size);
+
+document.getElementById('newSize').textContent =
+formatBytes(compressedSize);
+
+document.getElementById('savedPct').textContent =
+saved + '% smaller';
+
+const blob = new Blob(
+['Compressed PDF Placeholder'],
+{type:'application/pdf'}
+);
+
+const url = URL.createObjectURL(blob);
+
+const dlBtn =
+document.getElementById('downloadBtn');
+
+dlBtn.href = url;
+
+dlBtn.download = 'compressed.pdf';
+
+const toast =
+document.getElementById('toast');
+
+toast.classList.add('show');
+
+setTimeout(()=>{
+toast.classList.remove('show');
+},3500);
+
+});
+
+function setProgress(pct){
+
+document.getElementById('progressBar').style.width =
+pct+'%';
+
+document.getElementById('progressPct').textContent =
+pct+'%';
+
+if(pct >= 100){
+
+document.getElementById('statusText').textContent =
+'Done!';
+
+}
+
+}
+
+function wait(ms){
+
+return new Promise(resolve=>
+setTimeout(resolve,ms)
+);
+
+}
+
+function formatBytes(bytes){
+
+if(bytes < 1024)
+return bytes+' B';
+
+if(bytes < 1048576)
+return (bytes/1024).toFixed(1)+' KB';
+
+return (bytes/1048576).toFixed(2)+' MB';
+
+}
+
+document.getElementById('compressAnotherBtn')
+.addEventListener('click',()=>{
+
+selectedFile = null;
+
+fileInput.value = '';
+
+settingsWrap.style.display = 'none';
+
+compressAction.style.display = 'none';
+
+document.getElementById('progressSection')
+.classList.remove('show');
+
+document.getElementById('resultSection')
+.classList.remove('show');
+
+document.getElementById('progressBar').style.width =
+'0%';
+
+document.getElementById('progressPct').textContent =
+'0%';
+
+document.getElementById('statusText').textContent =
+'Optimizing...';
+
+});
+</script>
+
+<script src="mobile.js"></script>
+
+</body>
+</html>

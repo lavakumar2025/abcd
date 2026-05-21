@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- PAGE CONFIG -->
+<script>
+const DEFAULT_MODE = "jpg2heic";
+</script>
+
+<title>HEIC to JPG Converter - ConvertLab</title>
+<meta name="description" content="Free online HEIC to JPG converter. Convert iPhone HEIC and HEIF images into universal JPG files instantly in your browser.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="converterstyle.css">
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+</head>
+<body>
+
+<nav>
+<a href="index.html" class="nav-logo"><span class="logo-dot"></span>ConvertLab</a>
+<div class="nav-links">
+<a href="index.html">All Converters</a>
+<a href="index.html" class="active">Image</a>
+<a href="#">PDF</a>
+<a href="#">CAD</a>
+</div>
+<a href="#" class="nav-pill">🔲 Image Resizer</a>
+</nav>
+
+<div class="breadcrumb">
+<a href="index.html">ConvertLab</a>
+<span>&gt;</span>
+<a href="#">Image Converters</a>
+<span>&gt;</span>
+<span id="crumbText">HEIC to JPG</span>
+</div>
+
+<div class="main">
+
+<div class="converter-header">
+<div class="format-switcher">
+<div class="fmt-block"><span class="fmt-label">From</span><span class="fmt-name" id="fromFmt">HEIC</span></div>
+<button class="arrow-btn" id="swapBtn">⇄</button>
+<div class="fmt-block"><span class="fmt-label">To</span><span class="fmt-name to-fmt" id="toFmt">JPG</span></div>
+</div>
+<h1 class="converter-h1" id="pageTitle">HEIC to JPG Converter</h1>
+<p class="converter-sub" id="pageSub">Convert iPhone HEIC and HEIF images into universal JPG files instantly in your browser.</p>
+</div>
+
+<div class="dropzone-wrap">
+<div class="dropzone" id="dropzone">
+<span class="dz-icon">📱</span>
+<div class="dz-title" id="dropTitle">Drop your HEIC file here</div>
+<p class="dz-sub">or click to browse from your device</p>
+<button class="dz-btn" onclick="document.getElementById('fileInput').click()">📁 Choose File</button>
+<div class="dz-formats" id="formatsBox">Supports: <span>HEIC</span><span>HEIF</span></div>
+</div>
+<input type="file" id="fileInput">
+</div>
+
+<div class="progress-section" id="progressSection">
+<div class="progress-card">
+<div class="progress-header">
+<div><div class="progress-name" id="progressName">image.heic</div></div>
+<div class="progress-status" id="statusText">Converting...</div>
+</div>
+<div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+<div class="progress-pct" id="progressPct">0%</div>
+</div>
+</div>
+
+<div class="result-section" id="resultSection">
+<div class="result-card">
+<div class="result-top"><div class="result-title">Conversion Complete!</div></div>
+<div class="result-body">
+<div class="preview-pane">
+<div class="preview-label">Preview</div>
+<div class="preview-img-wrap"><img id="previewImg" alt=""></div>
+</div>
+<div class="download-pane">
+<div class="file-stats">
+<div class="file-stat"><span class="stat-key">Output format</span><span class="stat-val" id="outFmt">JPG</span></div>
+<div class="file-stat"><span class="stat-key">Original size</span><span class="stat-val" id="origSize">-</span></div>
+<div class="file-stat"><span class="stat-key">Output size</span><span class="stat-val" id="outSize">-</span></div>
+<div class="file-stat"><span class="stat-key">Status</span><span class="stat-val">Converted</span></div>
+</div>
+<a href="#" class="download-btn" id="downloadBtn">Download JPG</a>
+<button class="convert-another" id="convertAnotherBtn">Convert another file</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="info-grid" id="infoGrid"></div>
+
+<div class="related-title">Related Converters</div>
+<div class="related-grid">
+<a href="jpg2pngconverter.html" class="rel-card">
+<div class="rel-formats"><span class="rel-badge rel-from">JPG</span><span class="rel-arrow">→</span><span class="rel-badge rel-to">PNG</span></div>
+<div class="rel-name">JPG to PNG</div>
+</a>
+<a href="jpg2webpconverter.html" class="rel-card">
+<div class="rel-formats"><span class="rel-badge rel-from">JPG</span><span class="rel-arrow">→</span><span class="rel-badge rel-to">WEBP</span></div>
+<div class="rel-name">JPG to WEBP</div>
+</a>
+<a href="jpeg2pdfconverter.html" class="rel-card">
+<div class="rel-formats"><span class="rel-badge rel-from">JPEG</span><span class="rel-arrow">→</span><span class="rel-badge rel-to">PDF</span></div>
+<div class="rel-name">JPEG to PDF</div>
+</a>
+<a href="png2jpgconverter.html" class="rel-card">
+<div class="rel-formats"><span class="rel-badge rel-from">PNG</span><span class="rel-arrow">→</span><span class="rel-badge rel-to">JPG</span></div>
+<div class="rel-name">PNG to JPG</div>
+</a>
+</div>
+
+<div class="other-tools">
+<div class="other-label">Need to <strong>resize</strong> instead of convert?</div>
+<div class="other-links">
+<a href="#" class="other-link">🔲 Image Resizer</a>
+<a href="index.html" class="other-link">↩ All Converters</a>
+</div>
+</div>
+
+</div>
+
+<footer>
+<p class="footer-copy">© 2025 ConvertLab - Free image conversion, forever. No signup, no limits, no data stored.</p>
+</footer>
+
+<div class="toast" id="toast">
+  <div class="toast-icon">⚡</div>
+  <div>
+    <div class="toast-title">Converted</div>
+    <div class="toast-text">Scroll Down and Download File.</div>
+  </div>
+</div>
+
+<script>
+const modes = {
+heic2jpg:{
+from:'HEIC',
+to:'JPG',
+accept:'.heic,.heif,image/heic,image/heif',
+ext:'jpg',
+supports:['HEIC','HEIF'],
+desc:'Convert iPhone HEIC and HEIF images into universal JPG files instantly in your browser.',
+info:[
+['📱','iPhone Friendly','Convert Apple HEIC photos into widely supported JPG files.'],
+['🔒','100% Private','Files stay completely in your browser.'],
+['⚡','Fast Processing','No upload required for image conversion.'],
+['🖼️','Easy Sharing','JPG works everywhere: websites, email, apps, and devices.']
+]
+}
+};
+
+let currentMode = DEFAULT_MODE;
+
+function applyMode(modeKey){
+currentMode = modeKey;
+const mode = modes[modeKey];
+document.title = `${mode.from} to ${mode.to} Converter - ConvertLab`;
+document.getElementById('crumbText').textContent = `${mode.from} to ${mode.to}`;
+document.getElementById('fromFmt').textContent = mode.from;
+document.getElementById('toFmt').textContent = mode.to;
+document.getElementById('pageTitle').textContent = `${mode.from} to ${mode.to} Converter`;
+document.getElementById('pageSub').textContent = mode.desc;
+document.getElementById('dropTitle').textContent = `Drop your ${mode.from} file here`;
+document.getElementById('downloadBtn').textContent = `Download ${mode.to}`;
+document.getElementById('outFmt').textContent = mode.to;
+document.getElementById('fileInput').accept = mode.accept;
+document.getElementById('formatsBox').innerHTML =
+`Supports: ${mode.supports.map(format=>`<span>${format}</span>`).join('')}`;
+document.getElementById('infoGrid').innerHTML = mode.info.map(card=>`
+<div class="info-card">
+<div class="info-icon">${card[0]}</div>
+<div class="info-title">${card[1]}</div>
+<p class="info-desc">${card[2]}</p>
+</div>
+`).join('');
+}
+
+applyMode(DEFAULT_MODE);
+
+document.getElementById('swapBtn').addEventListener('click',()=>{
+resetUI();
+});
+
+const dz = document.getElementById('dropzone');
+
+dz.addEventListener('dragover',e=>{
+e.preventDefault();
+dz.classList.add('drag-over');
+});
+
+dz.addEventListener('dragleave',()=>{
+dz.classList.remove('drag-over');
+});
+
+dz.addEventListener('drop',e=>{
+e.preventDefault();
+dz.classList.remove('drag-over');
+const file = e.dataTransfer.files[0];
+if(file){
+handleFile(file);
+}
+});
+
+dz.addEventListener('click',(e)=>{
+if(e.target.closest('.dz-btn')) return;
+document.getElementById('fileInput').click();
+});
+
+document.getElementById('fileInput').addEventListener('change',e=>{
+if(e.target.files[0]){
+handleFile(e.target.files[0]);
+}
+});
+
+async function handleFile(file){
+const mode = modes[currentMode];
+document.getElementById('progressSection').classList.add('show');
+document.getElementById('resultSection').classList.remove('show');
+document.getElementById('progressName').textContent = file.name;
+setProgress(20);
+
+try{
+if(!window.heic2any){
+throw new Error('HEIC converter failed to load.');
+}
+
+setProgress(45);
+
+const converted = await heic2any({
+blob:file,
+toType:'image/jpeg',
+quality:.92
+});
+
+const outputBlob = Array.isArray(converted) ? converted[0] : converted;
+
+if(!outputBlob){
+throw new Error('Could not create converted file.');
+}
+
+const previewUrl = URL.createObjectURL(outputBlob);
+
+setProgress(100);
+document.getElementById('progressSection').classList.remove('show');
+document.getElementById('resultSection').classList.add('show');
+document.getElementById('previewImg').src = previewUrl;
+document.getElementById('origSize').textContent = formatBytes(file.size);
+document.getElementById('outSize').textContent = formatBytes(outputBlob.size);
+
+const dlBtn = document.getElementById('downloadBtn');
+dlBtn.href = previewUrl;
+dlBtn.download = file.name.replace(/\.[^.]+$/,'')+'.'+mode.ext;
+
+const toast = document.getElementById('toast');
+toast.classList.add('show');
+setTimeout(() => {
+  toast.classList.remove('show');
+}, 3500);
+}catch(err){
+alert('Conversion failed. Make sure this is a valid HEIC or HEIF image.');
+console.error(err);
+resetUI();
+}
+}
+
+function setProgress(pct){
+document.getElementById('progressBar').style.width = pct+'%';
+document.getElementById('progressPct').textContent = pct+'%';
+if(pct>=100){
+document.getElementById('statusText').textContent = 'Done!';
+}
+}
+
+function formatBytes(bytes){
+if(bytes<1024) return bytes+' B';
+if(bytes<1048576) return (bytes/1024).toFixed(1)+' KB';
+return (bytes/1048576).toFixed(2)+' MB';
+}
+
+function resetUI(){
+document.getElementById('progressSection').classList.remove('show');
+document.getElementById('resultSection').classList.remove('show');
+document.getElementById('fileInput').value='';
+document.getElementById('statusText').textContent = 'Converting...';
+document.getElementById('progressBar').style.width = '0%';
+document.getElementById('progressPct').textContent = '0%';
+}
+
+document.getElementById('convertAnotherBtn').addEventListener('click',resetUI);
+</script>
+
+<script src="mobile.js"></script>
+
+</body>
+</html>
